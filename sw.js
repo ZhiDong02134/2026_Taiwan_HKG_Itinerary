@@ -1,18 +1,18 @@
 /* Offline-first application shell for Taiwan + Hong Kong 2026. */
 const CACHE_PREFIX = 'twhk-field-';
 const LEGACY_CACHE_PREFIXES = ['twhk-2026-'];
-const CACHE = `${CACHE_PREFIX}aee7c6dddd1f1ad2`;
+const CACHE = `${CACHE_PREFIX}b3a8a7867faa6f87`;
 const SHELL_KEY = new URL('./index.html', self.location).href;
 const PRECACHE = [
   "./index.html",
   "./manifest.webmanifest",
-  "./assets/app.css?v=222b2b493e",
-  "./assets/details.js?v=2215b623e8",
-  "./assets/app.js?v=a565153803",
+  "./assets/app.css?v=34bc195d48",
+  "./assets/details.js?v=3f1504f0ae",
+  "./assets/app.js?v=2b385fc772",
   "./assets/runtime.js?v=63cb038a07",
   "./assets/vendor/lucide.js?v=792f20a6e0",
   "./assets/vendor/alpine.js?v=abe5b75652",
-  "./assets/features.js?v=c430e72e99",
+  "./assets/features.js?v=5fe51e3ab4",
   "./assets/ux.js?v=517ee75731",
   "./assets/vendor/leaflet/leaflet.js",
   "./assets/vendor/leaflet/leaflet.css",

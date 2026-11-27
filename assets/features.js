@@ -64,8 +64,7 @@
     'day-07|Mini Suzuka Kart (If the Wait Is Short)': { open: '11:00', close: '20:30', lastEntry: '20:00', note: 'Weekends open 30 min earlier' },
     'day-08|Ten Drum Cultural Village': { open: '09:30', close: '17:50', days: 'Sat', note: 'Some halls pause 11:45–13:10' },
     'day-08|Wusheng Night Market — Food & Games': { open: '17:00', close: '24:00', closedDays: 'Sun,Mon,Tue,Thu' },
-    'day-13|Kowloon Walled City: A Cinematic Journey (If a Slot Is Free)': { open: '09:00', close: '19:00' },
-    'day-13|Kai Tak Buffer — JOYPOLIS SPORTS (Backup Only)': { open: '10:30', close: '18:30', lastEntry: '18:30', note: '3/F Future Arena to 8:30 PM' },
+    'day-13|Walled City Film Sets + Thai Lunch': { open: '09:00', close: '19:00', note: 'Afternoon timed tickets from 1:45 PM' },
     'day-14|Hong Kong Observation Wheel': { open: '11:00', close: '23:00', lastEntry: '22:30', days: 'Fri,Sat,Sun' },
     'day-15|Yat Tung Heen — Michelin-Star Dim Sum Brunch #2': { open: '10:00', close: '16:00', lastEntry: '15:30', days: 'Sat,Sun' },
     'day-16|Kowloon Station Bag Drop': { open: '06:00', close: '15:00', note: 'Cathay in-town check-in' }
@@ -74,7 +73,7 @@
   // Rough minutes needed to reach a stop where the plan is tight. includesSelf: the stop is the move itself.
   const LEG_MIN = {
     'day-07|Collect Luggage → Airline Inn Check-In': { min: 25, includesSelf: true },
-    'day-13|Finish Wang Tau Hom / Tsz Wan Shan Side → Taxi to Kowloon Walled City Park': { min: 20, includesSelf: true },
+    'day-13|Bus to Kowloon Walled City Park': { min: 35, includesSelf: true },
     'day-14|Bus 21: Ngong Ping → Tai O (1:20 PM)': { min: 5 },
     'day-14|Bus 11: Tai O → Tung Chung (3:45 PM)': { min: 5 },
     'day-14|Star Ferry → TST': { min: 10, includesSelf: true }
@@ -90,10 +89,10 @@
   const HIKES = {
     'day-04': { summit: 'qixing', from: '10:00', to: '13:15', name: 'Qixing Mountain' },
     'day-05': { summit: 'teapot', from: '12:00', to: '13:45', name: 'Teapot Mountain' },
-    'day-13': { summit: 'lionrock', from: '08:30', to: '11:00', name: 'Lion Rock' },
+    'day-13': { summit: 'lionrock', from: '09:55', to: '13:40', name: 'Lion Rock' },
     'day-14': { summit: 'lantau', from: '08:45', to: '11:30', name: 'Lantau Peak' }
   };
-  const OUTDOOR_EVENING = /Night Market|Winter Wonderland|Observation Wheel|Tamsui|Aqua Luna|Star Ferry|Temple Street|Harbour|Procession|Festival|Love River|Rainbow Bridge|Kart/;
+  const OUTDOOR_EVENING = /Night Market|Winter Wonderland|Observation Wheel|Tamsui|H2K Night Bus|Star Ferry|Temple Street|Harbour|Procession|Festival|Love River|Rainbow Bridge|Kart/;
   const HK_DAYS = new Set(['day-11', 'day-12', 'day-13', 'day-14', 'day-15', 'day-16']);
   const MTR_DEST = { TSW: 'Tsuen Wan', CEN: 'Central', AWE: 'AsiaWorld-Expo', AIR: 'Airport', HOK: 'Hong Kong' };
   // HKO warnsum codes (Open Data API documentation), shown by name, never as a bare code.
@@ -1126,7 +1125,6 @@
       if (['day-01', 'day-02', 'day-11', 'day-16'].includes(id)) add('passport', 'Passports');
       if (id === 'day-12') add('passport', 'Passports (free Happy Valley public enclosure, 18+)');
       if (id === 'day-04') add('towel', 'Small towel and a dry layer for the summit');
-      if (id === 'day-13') add('socks', 'Grip socks, only if you use the JOYPOLIS backup (or buy there, HK$30)');
       if (/Night Market|Festival|Procession/.test(text)) add('cash', 'Cash in small notes');
       if (['day-07', 'day-08', 'day-11'].includes(id)) add('easycard', 'EasyCard topped up');
       if (HK_DAYS.has(id)) add('octopus', id === 'day-16' ? 'The same Octopus card (or contactless card) for the in-town check-in gate and the Airport Express platform gate' : 'Octopus card');
@@ -1248,7 +1246,7 @@
         const warn = this.hkoWarnings();
         if (['day-11', 'day-14', 'day-15'].includes(day.id) && (warn.typhoonAtLeast3 || warn.redBlack)) {
           lines.push('Outdoor harbourfront shows and Winter Wonderland may be suspended under this warning — check before heading out.');
-          if (day.id === 'day-15') lines.push('Aqua Luna may cancel — check its notice; the day\'s rain plan applies.');
+          if (day.id === 'day-15') lines.push('Check Citybus and Peak Tram service notices; the day\'s rain plan applies.');
         }
         if (['day-13', 'day-14'].includes(day.id) && (warn.anyTyphoon || warn.amberPlus)) lines.push('A weather warning is in force: check the hike card before setting off.');
         if (warn.names.length) lines.unshift(`In force: ${warn.names.join(' · ')}.`);
@@ -1777,7 +1775,7 @@
       const tripDate = out.dates.find(dayFor);
       const day = tripDate ? dayFor(tripDate) : null;
       // Best matching booking: keywords from its titles plus a few known names, and the date.
-      const SYN = { 'b-28': ['lengshuikeng', '冷水坑'], 'b-09': ['shifen', '十分', 'jiufen', '九份', 'teapot', '茶壺山'], 'b-13': ['nara', 'funnow', '泰式'], 'b-20': ['zhongzheng sports', '中正運動中心', 'archery', '射箭', 'air rifle', '步槍'], 'b-04': ['taipei 101', '台北101', '臺北101'], 'b-02': ['thsr', '高鐵', 'high speed rail'], 'b-03': ['thsr', '高鐵', 'high speed rail'], 'b-29': ['boulder space', '圓石'], 'b-24': ['ten drum', '十鼓'], 'b-25': ['maolin', '茂林', 'qishan', '旗山'], 'b-26': ['wtt', 'world table tennis', 'kai tak arena', '啟德體藝館', 'hkticketing'], 'b-19': ['yat tung heen', '逸東軒', 'eaton'], 'b-06': ['aqua luna', '張保仔'], 'b-32': ['suzuka', '鈴鹿'], 'b-33': ['shrimp', '釣蝦'] };
+      const SYN = { 'b-28': ['lengshuikeng', '冷水坑'], 'b-09': ['shifen', '十分', 'jiufen', '九份', 'teapot', '茶壺山'], 'b-13': ['nara', 'funnow', '泰式'], 'b-20': ['zhongzheng sports', '中正運動中心', 'archery', '射箭', 'air rifle', '步槍'], 'b-04': ['taipei 101', '台北101', '臺北101'], 'b-02': ['thsr', '高鐵', 'high speed rail'], 'b-03': ['thsr', '高鐵', 'high speed rail'], 'b-29': ['boulder space', '圓石'], 'b-24': ['ten drum', '十鼓'], 'b-25': ['maolin', '茂林', 'qishan', '旗山'], 'b-36': ['paint bomber', 'paintbomber', 'shantung street'], 'b-19': ['yat tung heen', '逸東軒', 'eaton'], 'b-34': ['peak tram', 'sky terrace', 'h2k', '山頂纜車'], 'b-32': ['suzuka', '鈴鹿'], 'b-33': ['shrimp', '釣蝦'] };
       const low = flat.toLowerCase();
       const STOP = new Set(['with', 'from', 'check', 'booking', 'hours', 'price', 'online', 'ticket', 'private', 'train', 'bullet', 'center', 'centre', 'walk-in', 'call', 'ahead', 'room']);
       let best = null;
@@ -2423,7 +2421,7 @@
         check(shown > 60 && bad === 0, `F16: walk-time connectors are wrong (${shown} shown, ${bad} bad).`);
         check(this.legInfo(d6, cks)?.walk === true, 'F16: archery → Liberty Square should be a short walk.');
         const hikeDay = this.days.find(x => x.id === 'day-13');
-        const afterHike = hikeDay.timeline.findIndex(i => /^Finish Wang Tau Hom/.test(i.title));
+        const afterHike = hikeDay.timeline.findIndex(i => /^Bus to Kowloon Walled City Park/.test(i.title));
         check(this.legInfo(hikeDay, afterHike) === null, 'F16: no walk time after a hike that ends somewhere else.');
       }
       {
@@ -2438,8 +2436,8 @@
       {
         const t1 = this.parseConfirmation('高鐵訂位成功\n訂位代號：08223415\n乘車日期 2026/12/08 09:35 左營 → 桃園');
         check(t1.codes[0] === '08223415' && t1.dayId === 'day-11' && t1.target === 'b-03' && t1.times[0] === '9:35 AM', 'F14: a THSR confirmation must map to the Dec 8 train with its code.');
-        const t2 = this.parseConfirmation('Aqua Luna — Evening Harbour Cruise\nBooking Reference: AL7H3K2\nDate: Sat, 12 Dec 2026  Time: 17:30  Tsim Sha Tsui Pier 1\nTotal HK$840');
-        check(t2.codes[0] === 'AL7H3K2' && t2.dayId === 'day-15' && t2.target === 'b-06' && t2.times.includes('5:30 PM') && t2.amounts[0] === 'HK$ 840', 'F14: an Aqua Luna email must map to the cruise booking.');
+        const t2 = this.parseConfirmation('Peak Tram + Sky Terrace 428 + H2K Night Bus\nBooking Reference: AB1C2D3\nDate: Sat, 12 Dec 2026  Time: 18:30  Central Star Ferry Pier\nTotal HK$760');
+        check(t2.codes[0] === 'AB1C2D3' && t2.dayId === 'day-15' && t2.target === 'b-34' && t2.times.includes('6:30 PM') && t2.amounts[0] === 'HK$ 760', 'F14: a Peak Tram email must map to the night bundle.');
         const t3 = this.parseConfirmation('Your trip: CX495 Taipei to Hong Kong, 8 December 2026, departs 13:20. Booking reference ABCDEF');
         check(t3.target === 'f-cx495' && t3.codes[0] === 'ABCDEF', 'F14: a flight email must map to its flight.');
         const t4 = this.parseConfirmation('Thanks for your order! Order number: 55120934 for Friday, December 4, 2026 at 7:30 PM');

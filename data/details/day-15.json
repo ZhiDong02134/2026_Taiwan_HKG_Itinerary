@@ -1,6 +1,6 @@
 {
   "day": "day-15",
-  "checked": "2026-11-11",
+  "checked": "2026-11-26",
   "items": [
     {
       "index": 0,
@@ -106,23 +106,28 @@
     },
     {
       "index": 9,
-      "title": "Aqua Luna Evening Harbour Cruise — Tsim Sha Tsui Pier 1",
-      "hours": "Evening Harbour Cruise sailings at 4:30, 5:30, 6:30 and 8:30 PM; 45 minutes. Sailings on the half-hour return to your boarding pier.",
-      "cost": "Adult HK$280, child (4–11) HK$180; one complimentary drink per ticket.",
-      "getThere": "Pick-up points: Tsim Sha Tsui Public Pier 1 and Central Pier 9 (two pick-ups per cruise; check the timetable for the order).",
-      "highlights": [
-        "Lounge beds on deck; the 5:30 PM sailing catches sunset turning into city lights.",
-        "The sunset sailing pairs with an aqualuna Sundowner mocktail."
-      ],
+      "title": "H2K Night Bus → Peak Tram + Sky Terrace 428",
+      "hours": "Booked H2K departure at 6:30 PM. Pier 6 counter opens 10:30 AM–10:00 PM. Peak night ticket valid from 7:00 PM. Sky Terrace closes at 10 PM and the tram runs until 11 PM.",
+      "cost": "Confirmed Klook night bundle for 3 adults, US$97.44 paid.",
+      "getThere": "Board H2K at Central Star Ferry Pier. Get off at St. John’s Cathedral / Garden Road Peak Tram Terminus if served, or return to Central and head to 33 Garden Road.",
       "tips": [
-        "Pick TST Pier 1 as your boarding pier when booking so the 5:30 PM loop returns you to TST.",
-        "One free reschedule if requested 12+ hours before departure; within 12 hours HK$50 per person."
+        "Show all three H2K redemption QRs at the Citybus service counter at Central Pier 6. Follow staff directions for the physical ticket or live app boarding QR. Mobile QR screenshots are not accepted.",
+        "Use the separate Peak Klook admission QRs at the Pre-purchased Ticket Holder gates from 7 PM. No ticket exchange is required. Use Easy Queue at the Upper Terminus for the downhill tram if available.",
+        "The two saved voucher pages have the order and voucher numbers. Open both vouchers in Klook for the live QR codes."
       ],
-      "watch": "Tickets are non-refundable. Sailing cancelled if Typhoon Signal No. 3 or Red Rainstorm (or higher) is hoisted; the route may change for weather.",
+      "watch": "The tram target is 7:30–8:00 PM. Allow for the bus loop and boarding queues.",
       "sources": [
         {
-          "label": "Aqua Luna: Evening Harbour Cruise",
-          "url": "https://aqualuna.com.hk/experiences/evening-harbour-cruise/"
+          "label": "Citybus: H2K stop map",
+          "url": "https://www.citybus.com.hk/en/uploadedPressRelease/21658_20250801_ENG.pdf"
+        },
+        {
+          "label": "The Peak: opening hours",
+          "url": "https://www.thepeak.com.hk/en/the-peak-experience/the-sky-terrace-428"
+        },
+        {
+          "label": "Klook: Peak Tram packages",
+          "url": "https://www.klook.com/en-US/activity/765-peak-tram-sky-terrace-hongkong/"
         }
       ]
     },

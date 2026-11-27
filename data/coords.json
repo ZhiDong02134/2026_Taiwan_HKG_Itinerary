@@ -662,52 +662,82 @@
     },
     "day-13": {
       "0": {
-        "title": "Taxi / MTR to the Lion Rock Approach",
-        "lat": 22.35462,
-        "lng": 114.20409,
-        "source": "nominatim: 沙田坳道 Shatin Pass Road, 茅笪 Mau Tat, 沙田區 Sha Tin District, 新界 New Territories"
+        "title": "East Tsim Sha Tsui → Diamond Hill → 19M Minibus",
+        "lat": 22.3401,
+        "lng": 114.2017,
+        "source": "Approximate: Diamond Hill public transport interchange"
       },
       "1": {
-        "title": "Lion Rock Hike",
+        "title": "Lion Rock Hike — One-Way Traverse",
         "lat": 22.35462,
         "lng": 114.20409,
-        "source": "nominatim: 沙田坳道 Shatin Pass Road, 茅笪 Mau Tat, 沙田區 Sha Tin District, 新界 New Territories"
+        "source": "Approximate: Shatin Pass Road trail approach"
       },
       "2": {
-        "title": "Finish Wang Tau Hom / Tsz Wan Shan Side → Taxi to Kowloon Walled City Park",
+        "title": "Bus to Kowloon Walled City Park",
         "lat": 22.33213,
         "lng": 114.19024,
-        "source": "nominatim: 九龍寨城公園 Kowloon Walled City Park, 九龍城 Kowloon City, 九龍城區 Kowloon City District, 九龍 Kowloon"
+        "source": "Kowloon Walled City Park"
       },
       "3": {
-        "title": "Kowloon Walled City: A Cinematic Journey (If a Slot Is Free)",
+        "title": "Walled City Film Sets + Thai Lunch",
         "lat": 22.33213,
         "lng": 114.19024,
-        "source": "nominatim: 九龍寨城公園 Kowloon Walled City Park, 九龍城 Kowloon City, 九龍城區 Kowloon City District, 九龍 Kowloon"
+        "source": "Kowloon Walled City Park"
       },
       "4": {
-        "lat": 22.329,
-        "lng": 114.1907,
-        "source": "approx. (manual): 33–35 Tak Ku Ling Road, Kowloon City",
-        "title": "Kowloon City Lunch — Islam Food"
+        "title": "Sung Wong Toi Station Archaeology",
+        "lat": 22.3295,
+        "lng": 114.1916,
+        "source": "Approximate: Sung Wong Toi station"
       },
       "5": {
-        "title": "Walk East: Sung Wong Toi → Kai Tak Waterfront → Sports Park",
-        "lat": 22.32582,
-        "lng": 114.1967,
-        "source": "nominatim: 啟德體藝館 Kai Tak Arena, 38, 啟德體育大道 Kai Tak Sports Avenue, 啟德坊 Kai Tak Grid Neighbourhood"
+        "title": "MTR to Yau Ma Tei",
+        "lat": 22.313,
+        "lng": 114.1708,
+        "source": "Approximate: Yau Ma Tei MTR station"
       },
       "6": {
-        "title": "Kai Tak Buffer — JOYPOLIS SPORTS (Backup Only)",
-        "lat": 22.32477,
-        "lng": 114.19558,
-        "source": "nominatim: JOYPOLIS SPORTS Hong Kong, 渡行徑 Pier Gallery, 靠背石 Kau Pui Shek, 啟德 Kai Tak"
+        "title": "Campus Climbing — Yau Ma Tei",
+        "lat": 22.3089,
+        "lng": 114.1679,
+        "source": "Approximate: 600 Canton Road, Yau Ma Tei"
       },
       "8": {
-        "title": "WTT Finals Hong Kong — Kai Tak Arena (Ticketed Session)",
-        "lat": 22.32582,
-        "lng": 114.1967,
-        "source": "nominatim: 啟德體藝館 Kai Tak Arena, 38, 啟德體育大道 Kai Tak Sports Avenue, 啟德坊 Kai Tak Grid Neighbourhood"
+        "title": "Paint Bomber Check-In",
+        "lat": 22.3178,
+        "lng": 114.1693,
+        "source": "Approximate: 47–51 Shantung Street"
+      },
+      "9": {
+        "title": "Paint Bomber — Confirmed for Three",
+        "lat": 22.3178,
+        "lng": 114.1693,
+        "source": "Approximate: 47–51 Shantung Street"
+      },
+      "10": {
+        "title": "Hing Kee Claypot Rice — Temple Street",
+        "lat": 22.3044,
+        "lng": 114.1704,
+        "source": "Approximate: 15 Temple Street"
+      },
+      "11": {
+        "title": "Kai Kai Dessert — Jordan",
+        "lat": 22.30667,
+        "lng": 114.17083,
+        "source": "Approximate: Parkes Street; verify the storefront in Maps"
+      },
+      "12": {
+        "title": "Silvercord Arcade — Optional",
+        "lat": 22.2979,
+        "lng": 114.169,
+        "source": "Approximate: Silvercord, 30 Canton Road"
+      },
+      "13": {
+        "title": "Walk Back to Sasa Inn",
+        "lat": 22.2973,
+        "lng": 114.1725,
+        "source": "Approximate: 87 Nathan Road"
       }
     },
     "day-14": {
@@ -810,10 +840,10 @@
         "title": "NBA ATELIER — Harbour City, Ocean Terminal (20 min)"
       },
       "9": {
-        "title": "Aqua Luna Evening Harbour Cruise — Tsim Sha Tsui Pier 1",
-        "lat": 22.293,
-        "lng": 114.17065,
-        "source": "osm: node 13228889552 Landing Steps No.1, Kowloon (TST) Public Pier"
+        "title": "H2K Night Bus → Peak Tram + Sky Terrace 428",
+        "lat": 22.28532,
+        "lng": 114.16177,
+        "source": "approx. (manual): Central Star Ferry Pier area near Hong Kong Observation Wheel"
       },
       "10": {
         "lat": 22.3044,

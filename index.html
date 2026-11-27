@@ -39,7 +39,7 @@
   <link rel="icon" href="./icon-192.png" type="image/png">
 <!-- The pinned Alpine runtime fails visibly instead of leaving a blank interactive shell. -->
   <!-- Tailwind CSS v4.1.10 compiled locally at build time; zero browser-time Tailwind runtime. -->
-    <link rel="stylesheet" href="./assets/app.css?v=222b2b493e">
+    <link rel="stylesheet" href="./assets/app.css?v=34bc195d48">
 
   
   <!-- Local runtime bundles are deferred and cached independently for faster repeat launches. -->
@@ -466,9 +466,9 @@
           <div class="section-heading"><div><h3 id="day-passes-title" class="section-title">Bookings · 預訂</h3></div></div>
           <div class="day-pass-list">
             <template x-for="item in bookingsForDay(currentDay)" :key="'pass-' + item.id">
-              <article class="day-pass" :class="bookedIds.includes(item.id) ? 'is-booked' : ''">
+              <article class="day-pass" :class="getBookingState(item) === 'done' ? 'is-booked' : ''">
                 <div class="day-pass-top">
-                  <span class="booking-status" :class="getBookingStatusClass(item)" x-text="bookedIds.includes(item.id) ? 'Booked' : getBookingStatusLabel(item)"></span>
+                  <span class="booking-status" :class="getBookingStatusClass(item)" x-text="getBookingState(item) === 'done' ? 'Booked' : getBookingStatusLabel(item)"></span>
                   <span class="day-pass-time font-mono" x-text="bookingTimeText(item)"></span>
                 </div>
                 <strong class="day-pass-title" x-text="item.title"></strong>
@@ -861,7 +861,7 @@
 
           <div class="plan-card-grid">
             <template x-for="item in sortedBookings" :key="item.id">
-              <article class="booking-card plan-card" :class="[bookedIds.includes(item.id) ? 'is-done' : '', 'state-' + getBookingState(item)]">
+              <article class="booking-card plan-card" :class="[getBookingState(item) === 'done' ? 'is-done' : '', 'state-' + getBookingState(item)]">
                 <div class="plan-card-topline">
                   <span class="booking-status" :class="getBookingStatusClass(item)" x-text="getBookingStatusLabel(item)"></span>
                   <span class="booking-date font-mono" x-text="item.eventDate"></span>
@@ -889,8 +889,8 @@
                     <template x-if="item.custom"><button type="button" class="plan-icon-action is-danger" @click="removeCustomBooking(item.id)" title="Remove this booking" :aria-label="'Remove ' + item.title"><i data-lucide="trash-2"></i></button></template>
                     <button type="button" class="plan-icon-action photo-action" @click="addTicketPhoto(item.id)" title="Add ticket photo" :aria-label="'Add ticket photo for ' + item.title"><i data-lucide="image-plus"></i><template x-if="photoCount(item.id)"><span class="photo-count" x-text="photoCount(item.id)"></span></template></button>
                   </div>
-                  <button type="button" class="plan-done-action" :class="bookedIds.includes(item.id) ? 'is-done' : ''" @click="toggleBooked(item.id)" :aria-pressed="bookedIds.includes(item.id)">
-                    <i data-lucide="check-circle-2"></i><span x-text="bookedIds.includes(item.id) ? 'Booked' : 'Mark booked'"></span>
+                  <button type="button" class="plan-done-action" x-show="!item.confirmed" :class="getBookingState(item) === 'done' ? 'is-done' : ''" @click="toggleBooked(item.id)" :aria-pressed="getBookingState(item) === 'done'">
+                    <i data-lucide="check-circle-2"></i><span x-text="getBookingState(item) === 'done' ? 'Booked' : 'Mark booked'"></span>
                   </button>
                 </div>
               </article>
@@ -1198,7 +1198,7 @@
       <div class="pt-2 flex flex-wrap justify-end gap-2">
         <input id="state-import-file" type="file" accept="application/json,.json" class="hidden" @change="importStateFile($event)">
         <button type="button" @click="document.getElementById('state-import-file')?.click()" class="data-action">
-          <i data-lucide="upload" class="w-3.5 h-3.5"></i><span>Restore data</span>
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i><span>Import tickets / restore data</span>
         </button>
         <button type="button" @click="exportCalendar()" class="data-action">
           <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i><span>Add trip to Calendar</span>
@@ -1255,11 +1255,22 @@
             <span id="sheet-title-show" class="show-card-kicker">Show this · 請看這裡</span>
             <button type="button" class="show-card-close" data-autofocus @click="closeSheet()" aria-label="Close"><i data-lucide="x"></i></button>
           </div>
-          <p class="show-card-phrase" :lang="showCardData.lang" x-text="showCardData.kind === 'booking' ? '我有預約' : '請帶我到這裡'"></p>
+          <p class="show-card-phrase" :lang="showCardData.lang" x-text="showCardData.kind === 'booking' ? (showCardData.ticketUse && !showCardData.booked ? '預訂資訊' : '我有預約') : '請帶我到這裡'"></p>
           <strong class="show-card-local" :lang="showCardData.local ? showCardData.lang : 'en'" x-text="showCardData.local || showCardData.title"></strong>
           <template x-if="showCardData.address"><p class="show-card-address" :lang="showCardData.lang" x-text="showCardData.address"></p></template>
           <template x-if="showCardData.ref">
-            <div class="show-card-ref-wrap"><span lang="zh-Hant">訂位代號 · Booking code</span><span class="show-card-ref font-mono" x-text="showCardData.ref"></span></div>
+            <div class="show-card-ref-wrap"><span x-text="showCardData.ticketUse?.refLabel || '訂位代號 · Booking code'"></span><span class="show-card-ref font-mono" x-text="showCardData.ref"></span></div>
+          </template>
+          <template x-if="showCardData.ticketUse">
+            <div class="show-card-use">
+              <strong>What to show · 使用方式</strong>
+              <ul>
+                <template x-for="step in showCardData.ticketUse.steps" :key="step">
+                  <li x-text="step"></li>
+                </template>
+              </ul>
+              <a :href="showCardData.ticketUse.url" target="_blank" rel="noopener" x-text="showCardData.ticketUse.linkLabel"></a>
+            </div>
           </template>
           <template x-if="showCardData.bookingId && photoCount(showCardData.bookingId)" data-photo-template>
             <div class="show-photos" data-photo-viewer>
@@ -1274,7 +1285,7 @@
           </template>
           <template x-if="showCardData.when"><p class="show-card-when" x-text="showCardData.when"></p></template>
           <p class="show-card-en" x-show="showCardData.local" x-text="showCardData.title"></p>
-          <p class="show-card-hint" x-text="showCardData.kind === 'booking' ? 'I have a reservation. The screen stays on while this is open.' : 'Please take me here. The screen stays on while this is open.'"></p>
+          <p class="show-card-hint" x-text="showCardData.kind === 'booking' ? 'The screen stays on while this is open.' : 'Please take me here. The screen stays on while this is open.'"></p>
         </div>
       </template>
 
@@ -1414,9 +1425,9 @@
     </template>
   </div>
 
-    <script defer src="./assets/details.js?v=2215b623e8"></script>
-    <script defer src="./assets/app.js?v=a565153803"></script>
-    <script defer src="./assets/features.js?v=c430e72e99"></script>
+    <script defer src="./assets/details.js?v=3f1504f0ae"></script>
+    <script defer src="./assets/app.js?v=2b385fc772"></script>
+    <script defer src="./assets/features.js?v=5fe51e3ab4"></script>
     <script defer src="./assets/ux.js?v=517ee75731"></script>
   <!-- Lucide 1.43.0 (ISC) and Alpine.js 3.17.2 (MIT), pinned and embedded for single-file reliability. -->
     <script defer src="./assets/vendor/lucide.js?v=792f20a6e0"></script>
