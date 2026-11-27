@@ -902,7 +902,7 @@
     previousStop(day, idx) {
       for (let i = idx - 1; i >= 0; i--) {
         const item = day.timeline[i];
-        // A hike that ends elsewhere (exitTo) hands the next leg its trail exit, so a map app never routes the trail itself.
+        // A stop that ends elsewhere (exitTo) gives the next leg its actual starting point.
         if (!item.noMap && item.navigateTo) return { index: i, dest: String(item.exitTo || item.addressTc || item.navigateTo).trim() };
       }
       return null;
@@ -926,8 +926,9 @@
       const here = String(item.addressTc || item.navigateTo).trim();
       if (prev.dest === here) return '';
       const omitOrigin = this.prevLegFromHere(day, idx);
-      if (this.mapProvider === 'apple') return `https://maps.apple.com/directions?${omitOrigin ? '' : `source=${enc(prev.dest)}&`}destination=${enc(here)}&mode=transit`;
-      return `https://www.google.com/maps/dir/?api=1${omitOrigin ? '' : `&origin=${enc(prev.dest)}`}&destination=${enc(here)}&travelmode=transit`;
+      const mode = item.arrivalMode === 'walking' ? 'walking' : 'transit';
+      if (this.mapProvider === 'apple') return `https://maps.apple.com/directions?${omitOrigin ? '' : `source=${enc(prev.dest)}&`}destination=${enc(here)}&mode=${mode}`;
+      return `https://www.google.com/maps/dir/?api=1${omitOrigin ? '' : `&origin=${enc(prev.dest)}`}&destination=${enc(here)}&travelmode=${mode}`;
     },
 
     tightTransfer(day, idx) {

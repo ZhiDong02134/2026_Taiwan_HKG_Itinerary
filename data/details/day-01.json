@@ -1,6 +1,6 @@
 {
   "day": "day-01",
-  "checked": "2026-11-11",
+  "checked": "2026-11-27",
   "items": [
     {
       "index": 0,
@@ -11,29 +11,22 @@
         "60+ shops and restaurants in T8, many with order-ahead mobile pickup."
       ],
       "tips": [
-        "Cathay online check-in lets you pick seats, store a mobile boarding pass and use self-service bag drop instead of the counter queue.",
-        "TWAC (Taiwan arrival card) is free and accepted only within 7 days before arrival; for a Nov 29 landing, file it from about Nov 23 so it is done before you leave home.",
-        "Check the live TSA wait shown on the JFK T8 page before leaving home (sampled at 23 min general / 7 min PreCheck on Nov 11)."
+        "Check in for both CX841 and CX472 and save each traveler’s boarding passes. At bag drop, ask the agent to confirm a through journey to TPE and read the destination on each tag.",
+        "If any bag tag ends in HKG, ask Cathay what to do at the connection before boarding at JFK.",
+        "All three TWAC confirmations can be kept on the phone in case Taiwan immigration asks to see them."
       ],
       "watch": "Cathay did not publish a T8 counter-closing time on a page that could be read; treat the boarding pass and airport screens as final.",
       "sources": [
         {
-          "label": "JFK Terminal 8 (Port Authority)",
-          "url": "https://www.jfkairport.com/explore-jfk/terminals/terminal-8"
+          "label": "Cathay Pacific · JFK Terminal 8 and counter hours",
+          "url": "https://www.cathaypacific.com/cx/en_US/destinations/airports/john-f-kennedy-international-airport.html"
         },
         {
-          "label": "JFK T8 lounges and rest",
-          "url": "https://www.jfkairport.com/dine-shop-relax/lounge-and-rest?structureName=Terminal+8"
-        },
-        {
-          "label": "Taiwan Arrival Card (National Immigration Agency)",
-          "url": "https://twac.immigration.gov.tw/"
-        },
-        {
-          "label": "Cathay Pacific online check-in",
-          "url": "https://www.cathaypacific.com/cx/en_US/manage-booking/check-in.html"
+          "label": "Taiwan NIA · Arrival Card instructions",
+          "url": "https://twac.immigration.gov.tw/notice"
         }
-      ]
+      ],
+      "hours": "Cathay lists JFK Terminal 8. Staffed check-in closes 60 minutes before departure (8:00 AM for CX841)."
     },
     {
       "index": 1,

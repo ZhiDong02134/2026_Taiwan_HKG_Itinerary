@@ -1,6 +1,6 @@
 {
   "day": "day-16",
-  "checked": "2026-11-11",
+  "checked": "2026-11-27",
   "items": [
     {
       "index": 0,
@@ -31,19 +31,15 @@
         "Use the SAME Octopus/card for the In-town Check-in gate and the platform gate; MTR caps it at 9 Octopus transactions in between, so pay for Sham Shui Po snacks with a different card.",
         "Cathay confirms a valid Airport Express ticket is needed to use any Hong Kong In-town Check-in."
       ],
-      "watch": "E-passport (electronic travel document) required; codeshares on other airlines excluded. Bags max 145×100×85 cm and 32 kg.",
+      "watch": "Cathay requires accepted electronic travel documents and eligible baggage. Agency bookings, groups and some special services may require the airport desk. If the kiosk cannot accept any traveler or bag, take Airport Express directly to HKG and drop the Sham Shui Po visit.",
       "sources": [
         {
-          "label": "MTR – Free In-town Check-in Service",
+          "label": "MTR · Kowloon in-town check-in hours and airlines",
           "url": "https://www.mtr.com.hk/en/customer/services/complom_checkin.html"
         },
         {
-          "label": "MTR – Airport Express ticket types & fares",
-          "url": "https://www.mtr.com.hk/en/customer/tickets/tf_index.html"
-        },
-        {
-          "label": "Cathay FAQ – AEL ticket for In-Town Check-In",
-          "url": "https://www.cathaypacific.com/cx/en_US/faqs/check-in/online-check-in/do-i-need-a-valid-airport-express-line-ticket-when-accessing-any-hong-kong-in-town-check-in.html"
+          "label": "Cathay · Hong Kong in-town eligibility and U.S. boarding passes",
+          "url": "https://www.cathaypacific.com/cx/en_SG/destinations/airports/hong-kong-international-airport.html"
         }
       ]
     },

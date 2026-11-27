@@ -1,6 +1,6 @@
 {
   "day": "day-11",
-  "checked": "2026-11-11",
+  "checked": "2026-11-27",
   "items": [
     {
       "index": 0,
@@ -62,18 +62,16 @@
     {
       "index": 2,
       "title": "THSR: Zuoying → Taoyuan",
-      "hours": "Tue Dec 8 departures from Zuoying: 0616 08:35→10:09; 0618 09:00→10:36; 0814 09:25→11:18 (stopping train); 0622 09:35→11:09; 0624 10:00→11:36.",
+      "hours": "Confirmed train 622 departs Zuoying 9:35 AM and reaches Taoyuan 11:09 AM.",
       "cost": "Adult one-way, Zuoying→Taoyuan: Standard reserved NT$1,330; Business NT$2,200; Non-reserved NT$1,290. Child/concession: NT$665 / NT$1,100 / NT$645.",
       "getThere": "THSR Zuoying (south terminus) to Taoyuan: about 1 h 34–36 min on the faster trains (0616, 0618, 0622), or 1 h 53 min on 0814.",
       "highlights": [
-        "Best fit for the plan is 0618 at 09:00 (arrives 10:36). The 0622 at 09:35 (arrives 11:09) also works.",
-        "Non-reserved seats are in cars 10–12 on trains 0616, 0618 and 0622."
+        "Car 5, seats 16A–16C. Keep the paper tickets and original passports handy."
       ],
       "tips": [
-        "Book reserved seats now: the timetable for Dec 8 already shows on THSR's search page.",
-        "The 0814 shows Early Bird and student discounts but takes 19 minutes longer. Choose a faster train unless the saving matters."
+        "Collect Dec 8 paper tickets with the Dec 4 tickets at Taipei Main. Have luggage ready as Taoyuan approaches."
       ],
-      "watch": "There is no 9:15 AM departure. If you take the 09:35, you reach T1 around 11:36, which still leaves margin before the 12:20 counter close. Your booked ticket is final.",
+      "watch": "Head directly to the linked A18 Airport MRT as soon as you get off the train.",
       "sources": [
         {
           "label": "THSR Timetable and Fare Search (queried for 2026/12/08)",
@@ -84,30 +82,28 @@
     {
       "index": 3,
       "title": "Taoyuan Airport MRT: THSR → TPE Terminal 1",
-      "hours": "Midday A18→A12 commuter trains leave at :02, :17, :32 and :47 past each hour (for example 10:47→11:06 and 11:17→11:36).",
+      "hours": "Take the next service from A18 toward Taipei Main that lists A12 Terminal 1. The commuter ride takes about 19 min.",
       "cost": "Single-journey ticket A18→A12: NT$35 (full fare).",
-      "getThere": "Walk from the THSR Taoyuan concourse to Airport MRT A18 Taoyuan HSR Station. Take a commuter train (all stops) to A12 Airport Terminal 1, 19 minutes.",
+      "getThere": "Follow Airport MRT signs from the THSR concourse to A18. From A12, go straight to Cathay at Terminal 1, Counter 4.",
       "highlights": [
-        "From 10:30 to about 17:00 only commuter trains serve A18 toward the airport. Express trains stop at A18 only at set peak times.",
-        "If you take THSR 0618 (arrives 10:36), catch the 10:47 and reach A12 at 11:06. With 0622 (arrives 11:09), catch the 11:17 and reach A12 at 11:36."
+        "An 11:17 AM departure is a planning target. Allow for the actual walk and platform wait, then check the display."
       ],
       "tips": [
-        "Buy single-journey tokens at the machines or the information counter, or tap a stored-value card.",
-        "Express trains (purple line) skip A18, so board the commuter train shown on the A18 platform."
+        "Tap an EasyCard or buy a token. If there is a rail disruption, compare a taxi to Terminal 1 immediately."
       ],
-      "watch": "The operator says its timetable is for reference only. Leave buffer for airport formalities: the airport advises reaching airline counters 2–3 hours before departure.",
+      "watch": "Cathay’s staffed desk closes at 12:20 PM for CX495. Self-service closes at 12:10 PM. Use the staffed desk if the self-service cutoff has passed.",
       "sources": [
         {
-          "label": "Taoyuan Metro route search A18→A12, 2026-12-08 (times and fare)",
-          "url": "https://www.tymetro.com.tw/tymetro-new/en/_pages/travel-guide/index.php"
+          "label": "Taoyuan Metro · A18 timetable",
+          "url": "https://www.tymetro.com.tw/tymetro-new/en/_pages/travel-guide/timetable-A18"
         },
         {
-          "label": "Taoyuan Metro timetable and train types",
-          "url": "https://www.tymetro.com.tw/tymetro-new/en/_pages/travel-guide/timetable.php"
+          "label": "Taoyuan Tourism · Airport MRT commuter ride time",
+          "url": "https://travel.tycg.gov.tw/en/traffic/airportmrt"
         },
         {
-          "label": "Taoyuan Metro single-journey tickets",
-          "url": "https://www.tymetro.com.tw/tymetro-new/en/_pages/travel-guide/ticketson01.php"
+          "label": "Cathay · Taipei Taoyuan airport counters",
+          "url": "https://www.cathaypacific.com/cx/en_TW/destinations/airports/taoyuan-international-airport.html"
         }
       ]
     },
@@ -121,8 +117,8 @@
         "Burger King or a rice set from Hómee RICE are the quickest protein-heavy choices before the flight."
       ],
       "tips": [
-        "Check in online before you leave Kaohsiung, then use self-service bag drop. It closes 10 minutes earlier than the staffed counters.",
-        "The airport homepage shows live T1 security wait times; it read 10 min when checked."
+        "Check in online and save passes for all three before leaving Kaohsiung.",
+        "Go straight to security and passport control after bag drop. Buy lunch only when you know you have enough time to reach the gate."
       ],
       "watch": "Cathay says counters close at exactly 60 minutes before departure. Arriving after 12:10 rules out self-service bag drop.",
       "sources": [

@@ -1,6 +1,6 @@
 {
   "day": "day-06",
-  "checked": "2026-11-11",
+  "checked": "2026-11-27",
   "items": [
     {
       "index": 0,
@@ -215,26 +215,20 @@
     {
       "index": 9,
       "title": "Taipei Christmas — Opening Night",
-      "hours": "Event runs Dec 3, 2026–Jan 1, 2027 (Dec 3 is the opening day). Daily lighting and concert times were not yet published on 2026-11-11.",
+      "hours": "Dec 3–Jan 1, 5:00–10:00 PM daily. Dec 3 lighting ceremony 5:30–6:35 PM, MRT Sunlight Hall. Public concert Dec 12, 4:00–7:00 PM.",
       "cost": "Free public event.",
-      "getThere": "Daan Forest Park, 臺北市大安區新生南路二段1號. Nearby parking: Jianguo S. Rd viaduct lots (165–271 m) and the Daan Forest Park underground car park (265 m).",
+      "getThere": "MRT Daan Forest Park (Red Line). See the lights in the station Sunlight Hall and then walk the installations inside Daan Forest Park (No. 1, Section 2, Xinsheng South Road).",
       "highlights": [
-        "'2026臺北耶誕愛無限' organised by Taipei's Department of Information and Tourism: light installations across Daan Forest Park.",
-        "A '耶誕音樂會' Christmas concert with several singers is part of the programme."
+        "See the first evening of the 2026 Taipei Christmas light installations. Your 7:00 PM visit follows the public lighting ceremony."
       ],
       "tips": [
-        "This is the Taipei City event. New Taipei's 新北歡樂耶誕城 (christmasland.ntpc.gov.tw, Banqiao) is a separate event; its site showed '2 天後開城' on 2026-11-11.",
-        "Recheck the Taipei Travel event page a few days before for the opening-night concert time and line-up."
+        "If the ceremony is a priority, go to Daan Forest Park before Raohe and arrive at the Sunlight Hall before 5:30 PM."
       ],
-      "watch": "Opening-night timings, stage location and any crowd controls are not yet published.",
+      "watch": "The Christmas concert is on Dec 12, during the Hong Kong portion of the trip.",
       "sources": [
         {
-          "label": "Taipei Travel – 2026臺北耶誕愛無限",
-          "url": "https://www.travel.taipei/zh-tw/event-calendar/details/66401"
-        },
-        {
-          "label": "New Taipei Christmasland official site",
-          "url": "https://christmasland.ntpc.gov.tw/"
+          "label": "Taipei Travel · 2026 Christmas times and venues",
+          "url": "https://www.travel.taipei/zh-tw/event-calendar/details/66401/"
         }
       ]
     },

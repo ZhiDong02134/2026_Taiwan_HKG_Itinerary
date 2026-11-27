@@ -619,7 +619,7 @@
               <template x-if="prevLegUrl(currentDay, idx) || tightTransfer(currentDay, idx) || legInfo(currentDay, idx)">
                 <div class="prev-leg">
                   <template x-if="legInfo(currentDay, idx)"><span class="leg-chip" title="Approximate: straight-line distance × 1.3, at a walking pace of 80 m a minute" :aria-label="'About ' + legInfo(currentDay, idx).text"><i :data-lucide="legInfo(currentDay, idx).walk ? 'footprints' : 'car-front'" aria-hidden="true"></i><span x-text="legInfo(currentDay, idx).text"></span></span></template>
-                  <template x-if="prevLegUrl(currentDay, idx)"><a class="prev-leg-link" :href="prevLegUrl(currentDay, idx)" target="_blank" rel="noopener" :aria-label="'Transit directions ' + (prevLegFromHere(currentDay, idx) ? 'from here' : 'from the previous stop') + ' to ' + item.title"><i data-lucide="navigation" aria-hidden="true"></i><span x-text="prevLegFromHere(currentDay, idx) ? 'From here' : 'From previous stop'"></span></a></template>
+                  <template x-if="prevLegUrl(currentDay, idx)"><a class="prev-leg-link" :href="prevLegUrl(currentDay, idx)" target="_blank" rel="noopener" :aria-label="'Directions ' + (prevLegFromHere(currentDay, idx) ? 'from here' : 'from the previous stop') + ' to ' + item.title"><i data-lucide="navigation" aria-hidden="true"></i><span x-text="prevLegFromHere(currentDay, idx) ? 'From here' : 'From previous stop'"></span></a></template>
                   <template x-if="tightTransfer(currentDay, idx)"><span class="prev-leg-tight" x-text="tightTransfer(currentDay, idx).text"></span></template>
                 </div>
               </template>
@@ -822,7 +822,7 @@
                       <li>Cathay in-town check-in at Kowloon Station: 6:00 AM – 3:00 PM, from 24 h up to 90 min before departure; e-passport needed.</li>
                       <li>Entering the in-town check-in area charges the full Airport Express fare (HK$105).</li>
                       <li>Tap the same Octopus card or QR code at the in-town check-in gate and the Airport Express platform gate, with no more than 9 other Octopus taps in between.</li>
-                      <li>CX840 is accepted: Cathay serves its own flights at Kowloon in-town check-in, and the US boarding pass is issued within 24 hours of departure — a 9 AM drop is inside that window.</li>
+                      <li>Check eligibility in Cathay before leaving the hotel. If documents, baggage or booking type require the airport desk, take Airport Express straight to HKG and skip Sham Shui Po.</li>
                     </ul>
                   </template>
                   <template x-if="bookingRef(flight)">
@@ -916,7 +916,7 @@
         <section id="plan-panel-prep" x-show="planView === 'prep'" x-cloak role="tabpanel" aria-labelledby="plan-tab-prep" class="plan-panel space-y-4">
           <div class="prep-intro">
             <span><i data-lucide="check-square"></i></span>
-            <div><h3>Admin &amp; setup</h3><p>Entry forms, connectivity, transit wallets, apps and access checks.</p></div>
+            <div><h3>Admin &amp; setup</h3><p>Before departure, ticket pickup, connectivity and day-of checks.</p></div>
           </div>
           <div class="plan-add-row">
             <p>Anything else to sort before you fly?</p>
@@ -925,8 +925,8 @@
           <div class="plan-card-grid prep-grid">
             <template x-for="task in adminPrepList" :key="task.id">
               <div class="prep-item" :class="task.custom ? 'is-custom' : ''">
-              <button type="button" class="prep-card" :class="adminPrepDoneIds.includes(task.id) ? 'is-done' : ''" @click="toggleAdminPrep(task.id)" :aria-pressed="adminPrepDoneIds.includes(task.id)">
-                <span class="prep-check"><i :data-lucide="adminPrepDoneIds.includes(task.id) ? 'check' : 'circle'"></i></span>
+              <button type="button" class="prep-card" :class="isAdminPrepDone(task) ? 'is-done' : ''" @click="toggleAdminPrep(task.id)" :disabled="task.confirmed === true" :aria-pressed="isAdminPrepDone(task)">
+                <span class="prep-check"><i :data-lucide="isAdminPrepDone(task) ? 'check' : 'circle'"></i></span>
                 <span class="prep-copy">
                   <span class="prep-category" x-text="getPrepCategory(task)"></span>
                   <strong x-text="task.title"></strong>
@@ -1425,9 +1425,9 @@
     </template>
   </div>
 
-    <script defer src="./assets/details.js?v=3f1504f0ae"></script>
-    <script defer src="./assets/app.js?v=2b385fc772"></script>
-    <script defer src="./assets/features.js?v=5fe51e3ab4"></script>
+    <script defer src="./assets/details.js?v=6bc5f0c7cb"></script>
+    <script defer src="./assets/app.js?v=58625a4246"></script>
+    <script defer src="./assets/features.js?v=90a2ef2335"></script>
     <script defer src="./assets/ux.js?v=517ee75731"></script>
   <!-- Lucide 1.43.0 (ISC) and Alpine.js 3.17.2 (MIT), pinned and embedded for single-file reliability. -->
     <script defer src="./assets/vendor/lucide.js?v=792f20a6e0"></script>

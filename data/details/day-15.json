@@ -1,6 +1,6 @@
 {
   "day": "day-15",
-  "checked": "2026-11-26",
+  "checked": "2026-11-27",
   "items": [
     {
       "index": 0,
@@ -85,37 +85,32 @@
     {
       "index": 6,
       "title": "Star Ferry: Wan Chai → TST",
-      "hours": "Central ↔ TST Saturday sailings every 6–8 min from ~7:25 AM to ~10:30–10:40 PM.",
-      "cost": "Sat, Sun & PH adult: upper deck HK$6.5, lower deck HK$5.6.",
-      "getThere": "Walk the Central Harbourfront (AIA Vitality Park, Observation Wheel) to the Central Star Ferry Pier → Tsim Sha Tsui Star Ferry Pier.",
+      "hours": "Saturday from Wan Chai: approximately every 12 minutes from 9:12 AM to 4:48 PM.",
+      "cost": "Saturday adult HK$6.50.",
+      "getThere": "Board at Wan Chai Star Ferry Pier beside the Convention Centre, then alight at Tsim Sha Tsui. If you are behind schedule, take the MTR directly from Wan Chai to Central.",
       "tips": [
-        "Octopus at the gate, HKD cash (HK$10/HK$20 notes and coins; change given), or QR/credit card at the ticket machines.",
-        "Upper deck costs ~HK$1 more and has the better view."
+        "Tap Octopus at the pier and keep your 6:15 PM Central Pier 6 target."
       ],
-      "watch": "No eating or drinking on board.",
+      "watch": "This is the optional shopping loop. The booked night bus starts from Central.",
       "sources": [
         {
-          "label": "Star Ferry: routes, timetable & fares",
+          "label": "Star Ferry · Wan Chai to Tsim Sha Tsui timetable and fares",
           "url": "https://www.starferry.com.hk/en/service"
-        },
-        {
-          "label": "Discover Hong Kong: Observation Wheel & AIA Vitality Park",
-          "url": "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-the-hong-kong-observation-wheel.html"
         }
       ]
     },
     {
       "index": 9,
       "title": "H2K Night Bus → Peak Tram + Sky Terrace 428",
-      "hours": "Booked H2K departure at 6:30 PM. Pier 6 counter opens 10:30 AM–10:00 PM. Peak night ticket valid from 7:00 PM. Sky Terrace closes at 10 PM and the tram runs until 11 PM.",
+      "hours": "6:30 PM H2K target. Pier 6 counter opens 10:30 AM–10:00 PM. Peak night ticket valid from 7:00 PM. Sky Terrace closes at 10 PM and the tram service ends at 11 PM.",
       "cost": "Confirmed Klook night bundle for 3 adults, US$97.44 paid.",
-      "getThere": "Board H2K at Central Star Ferry Pier. Get off at St. John’s Cathedral / Garden Road Peak Tram Terminus if served, or return to Central and head to 33 Garden Road.",
+      "getThere": "Meet at Central Star Ferry Pier 6 by 6:15 PM. Ask for the Garden Road Peak Tram stop when boarding H2K. Take that stop if served, or ride to Central and continue to 33 Garden Road.",
       "tips": [
         "Show all three H2K redemption QRs at the Citybus service counter at Central Pier 6. Follow staff directions for the physical ticket or live app boarding QR. Mobile QR screenshots are not accepted.",
         "Use the separate Peak Klook admission QRs at the Pre-purchased Ticket Holder gates from 7 PM. No ticket exchange is required. Use Easy Queue at the Upper Terminus for the downhill tram if available.",
         "The two saved voucher pages have the order and voucher numbers. Open both vouchers in Klook for the live QR codes."
       ],
-      "watch": "The tram target is 7:30–8:00 PM. Allow for the bus loop and boarding queues.",
+      "watch": "Time on the bus and in the tram queue varies. Give the Peak priority and keep dinner and late stops flexible.",
       "sources": [
         {
           "label": "Citybus: H2K stop map",
@@ -128,6 +123,24 @@
         {
           "label": "Klook: Peak Tram packages",
           "url": "https://www.klook.com/en-US/activity/765-peak-tram-sky-terrace-hongkong/"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "title": "Dinner Near Sasa Inn — Flexible",
+      "getThere": "Cross from Central to Tsim Sha Tsui by MTR or Star Ferry after leaving the Peak. Choose an open dinner option near the hotel.",
+      "tips": [
+        "If the Peak runs late, eat near the hotel and call it a night. The harbour lights end at 11:00 PM."
+      ],
+      "sources": [
+        {
+          "label": "Star Ferry · Central to Tsim Sha Tsui",
+          "url": "https://www.starferry.com.hk/en/service"
+        },
+        {
+          "label": "Discover Hong Kong · Tsim Sha Tsui Winter Wonderland times",
+          "url": "https://www.discoverhongkong.com/eng/events/hong-kong-winterfest/winter-wonderland-in-tsim-sha-tsui.html"
         }
       ]
     },

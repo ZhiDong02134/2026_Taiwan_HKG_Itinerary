@@ -1,20 +1,14 @@
 #!/usr/bin/env python3
-"""In-process mobile interaction regression suite.
-
-The execution sandbox blocks localhost navigation, so this test inlines the PWA's local
-assets into an about:blank document. It still exercises the real Alpine application,
-CSS, touch/pointer handlers, layout, and keyboard behavior. Service-worker behavior is
-covered separately by scripts/verify.py.
-"""
+"""Mobile interaction regressions served from the real app files using Playwright routing."""
 from __future__ import annotations
 
 import asyncio
-import base64
 import json
-import re
+import os
 import shutil
 import time
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 from playwright.async_api import async_playwright
 
@@ -24,41 +18,23 @@ OUT.mkdir(parents=True, exist_ok=True)
 MOBILE_VIEWPORTS = [(320, 700), (375, 812), (390, 844), (430, 932)]
 
 
-def data_uri(path: Path) -> str:
-    mime = 'image/webp' if path.suffix.lower() == '.webp' else 'image/png'
-    return f'data:{mime};base64,' + base64.b64encode(path.read_bytes()).decode('ascii')
+async def load_app(page) -> None:
+    async def serve(route):
+        url = urlsplit(route.request.url)
+        if url.netloc != 'itinerary.test':
+            # Live travel feeds are outside the scope of the offline interaction test.
+            await route.fulfill(status=200, content_type='application/json', body='{}',
+                                headers={'Access-Control-Allow-Origin': '*'})
+            return
+        name = unquote(url.path).lstrip('/') or 'index.html'
+        path = (ROOT / name).resolve()
+        if not path.is_relative_to(ROOT) or not path.is_file():
+            await route.fulfill(status=404, body='Missing asset')
+            return
+        await route.fulfill(path=path)
 
-
-def inline_document() -> str:
-    html = (ROOT / 'index.html').read_text()
-    css = (ROOT / 'assets' / 'app.css').read_text()
-    html = html.replace('<link rel="stylesheet" href="./assets/app.css">', f'<style>{css}</style>')
-
-    for src in ('assets/app.js', 'assets/vendor/lucide.js', 'assets/vendor/alpine.js', 'assets/runtime.js'):
-        html = html.replace(f'<script defer src="./{src}"></script>', f'<script>{(ROOT / src).read_text()}</script>')
-
-    for image in ('assets/taipei.webp', 'assets/kaohsiung.webp', 'assets/hk.webp'):
-        html = html.replace('./' + image, data_uri(ROOT / image))
-
-    html = re.sub(r'<link rel="(?:manifest|preload)"[^>]*>', '', html)
-    # about:blank has an opaque origin. Neutralize URL-history and network-only integrations
-    # so test failures represent the UI rather than the sandbox.
-    harness = '''<script>
-      try {
-        History.prototype.replaceState = function() {};
-        History.prototype.pushState = function() {};
-        Object.defineProperty(navigator, 'serviceWorker', { value: null, configurable: true });
-      } catch (_) {}
-      window.fetch = async function(input) {
-        const url = String(input && input.url ? input.url : input);
-        if (url.includes('frankfurter')) {
-          return new Response(JSON.stringify({ date: '2026-10-14', rates: { TWD: 31.50, HKD: 7.82 } }),
-            { status: 200, headers: { 'Content-Type': 'application/json' } });
-        }
-        throw new TypeError('network disabled in interaction harness');
-      };
-    </script>'''
-    return html.replace('<head>', '<head>' + harness, 1)
+    await page.route('**/*', serve)
+    await page.goto('https://itinerary.test/?tab=today', wait_until='load', timeout=30_000)
 
 
 async def wait_for_app(page) -> None:
@@ -140,10 +116,10 @@ async def visible_metrics(page) -> dict:
     }''')
 
 
-async def mobile_run(browser, html: str, appearance: str, width: int, height: int, full: bool = False) -> dict:
+async def mobile_run(browser, appearance: str, width: int, height: int, full: bool = False) -> dict:
     context = await browser.new_context(
         viewport={'width': width, 'height': height},
-        is_mobile=True,
+        service_workers='block', is_mobile=True,
         has_touch=True,
         device_scale_factor=1,
     )
@@ -153,7 +129,7 @@ async def mobile_run(browser, html: str, appearance: str, width: int, height: in
     console_errors: list[str] = []
     page.on('pageerror', lambda error: page_errors.append(str(error)))
     page.on('console', lambda message: console_errors.append(message.text) if message.type == 'error' else None)
-    await page.set_content(html, wait_until='load', timeout=30_000)
+    await load_app(page)
     await wait_for_app(page)
     await set_appearance(page, appearance)
 
@@ -226,7 +202,7 @@ async def mobile_run(browser, html: str, appearance: str, width: int, height: in
             )
         await page.locator('.mobile-search-item').tap()
         await page.wait_for_function("() => Alpine.$data(document.querySelector('[x-data]')).showGlobalSearch === true")
-        assert await page.locator('[role="dialog"]').is_visible()
+        assert await page.locator('[data-modal-panel="search"]').is_visible()
         await page.locator('.global-search-close').tap()
         await page.wait_for_function("() => Alpine.$data(document.querySelector('[x-data]')).showGlobalSearch === false")
         await page.wait_for_timeout(40)
@@ -255,10 +231,10 @@ async def mobile_run(browser, html: str, appearance: str, width: int, height: in
     }
 
 
-async def landscape_run(browser, html: str) -> dict:
-    context = await browser.new_context(viewport={'width': 844, 'height': 390}, is_mobile=True, has_touch=True)
+async def landscape_run(browser) -> dict:
+    context = await browser.new_context(viewport={'width': 844, 'height': 390}, service_workers='block', is_mobile=True, has_touch=True)
     page = await context.new_page()
-    await page.set_content(html, wait_until='load')
+    await load_app(page)
     await wait_for_app(page)
     metrics = await visible_metrics(page)
     assert metrics['documentWidth'] == metrics['viewportWidth'] == metrics['bodyWidth'], metrics
@@ -269,10 +245,10 @@ async def landscape_run(browser, html: str) -> dict:
     return {'viewport': [844, 390], 'metrics': metrics}
 
 
-async def desktop_run(browser, html: str) -> dict:
-    context = await browser.new_context(viewport={'width': 1280, 'height': 800}, is_mobile=False, has_touch=False)
+async def desktop_run(browser) -> dict:
+    context = await browser.new_context(viewport={'width': 1280, 'height': 800}, service_workers='block', is_mobile=False, has_touch=False)
     page = await context.new_page()
-    await page.set_content(html, wait_until='load')
+    await load_app(page)
     await wait_for_app(page)
     assert await page.locator('.desktop-tabs').is_visible()
     assert not await page.locator('.mobile-dock-shell').is_visible()
@@ -296,10 +272,9 @@ async def desktop_run(browser, html: str) -> dict:
 
 
 async def main() -> None:
-    executable = shutil.which('chromium') or shutil.which('google-chrome')
-    if not executable:
-        raise SystemExit('Chromium is required for interaction tests.')
-    html = inline_document()
+    mac_chrome = Path('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+    executable = (os.getenv('CHROMIUM_PATH') or shutil.which('chromium') or shutil.which('google-chrome')
+                  or (str(mac_chrome) if mac_chrome.is_file() else None))
     results: dict[str, object] = {'mobile': [], 'landscape': None, 'desktop': None}
     async with async_playwright() as playwright:
         browser = await playwright.chromium.launch(
@@ -310,10 +285,10 @@ async def main() -> None:
         runs = [('dark', width, height, width == 390) for width, height in MOBILE_VIEWPORTS]
         for appearance, width, height, full in runs:
             print(f'[interaction] {appearance} {width}x{height} full={full}', flush=True)
-            results['mobile'].append(await mobile_run(browser, html, appearance, width, height, full))
+            results['mobile'].append(await mobile_run(browser, appearance, width, height, full))
         print('[interaction] landscape 844x390', flush=True)
-        results['landscape'] = await landscape_run(browser, html)
-        results['desktop'] = await desktop_run(browser, html)
+        results['landscape'] = await landscape_run(browser)
+        results['desktop'] = await desktop_run(browser)
         await browser.close()
 
     (OUT / 'results.json').write_text(json.dumps(results, indent=2))

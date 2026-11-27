@@ -1,6 +1,6 @@
 {
   "day": "day-14",
-  "checked": "2026-11-11",
+  "checked": "2026-11-27",
   "items": [
     {
       "index": 0,
@@ -54,7 +54,7 @@
         "HKTB: winter is cooler and clearer but the peak can be windy; pack a layer for the summit.",
         "The Kau Nga Ling 'Dog Teeth Range' alternatives are for experienced hikers only; stay on Stage 3."
       ],
-      "watch": "AFCD: the first five Lantau Trail stages follow rugged slopes and ridges and demand physical strength and experience. Respect the weather veto.",
+      "watch": "If wind, visibility, trail conditions or tired legs make the climb a poor choice, take NLB 23 from Tung Chung Tat Tung Road Bus Terminus to Ngong Ping or the Ngong Ping 360 cable car if operating. Meet the rest of the itinerary at the Big Buddha.",
       "sources": [
         {
           "label": "Discover Hong Kong: Lantau Peak",
@@ -160,18 +160,18 @@
     },
     {
       "index": 7,
-      "title": "Bus 11: Tai O → Tung Chung (3:45 PM)",
-      "hours": "Mon–Sat departures from Tai O: 16:10, 16:25, 16:35, 16:45, 16:55, 17:05, 17:15, 17:25, 17:35, 17:50, 18:05 … last 00:15.",
+      "title": "Bus 11: Tai O → Tung Chung (3:30 PM)",
+      "hours": "Aim for the 3:30 PM Mon–Sat departure. The next unmarked published option is 4:10 PM.",
       "cost": "Weekday fare HK$14.0 (holiday HK$23.3).",
       "getThere": "Tai O stop (Tai O Road) → South Lantau Road (Shek Pik, Tong Fuk, Cheung Sha) → Pak Kung Au → Tung Chung Station Bus Terminus. Timetabled journey 52 minutes.",
       "tips": [
-        "Mon–Sat departures from Tai O around your window: 3:30, 3:45, 4:00, 4:10 and 4:25 PM, so a missed bus costs 10–15 minutes.",
-        "The ride takes about 52 minutes, so the 3:45 PM bus reaches Tung Chung around 4:37 PM."
+        "Arrive at Tai O Bus Terminus by 3:20 PM and allow roughly 52 minutes for the regular route.",
+        "If you miss 3:30 PM, check the marked intermediate services on the NLB timetable or use 4:10 PM. Shift Central dinner and WinterFest as needed."
       ],
-      "watch": "Some trips detour via Sha Tsui or Tong Fuk Correctional Institution and take longer; check the trip in the NLB app.",
+      "watch": "Marked trips may take a detour. Check the NLB timetable and live stop display before leaving the Tai O market.",
       "sources": [
         {
-          "label": "NLB route 11 Tai O → Tung Chung",
+          "label": "New Lantao Bus 11 · Tai O to Tung Chung",
           "url": "https://www.nlb.com.hk/en/route/14"
         }
       ]

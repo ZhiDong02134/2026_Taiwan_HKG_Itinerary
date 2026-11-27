@@ -224,9 +224,43 @@ function getStorage(key, fallback) {
 
         adminPrepList: [
           {
+            id: 'ap-13',
+            title: 'Before JFK · check Cathay tickets and passports',
+            priority: true,
+            category: 'Before departure',
+            note: 'Open Cathay Manage Booking for all three travelers and check CX841 → CX472, CX495 and CX840 against the itinerary. Complete outbound check-in when it opens and save the boarding passes. At JFK Terminal 8, ask the agent to confirm both onward boarding passes and check that each bag tag ends in TPE. If a bag is tagged only to HKG, ask Cathay how to handle it before boarding.'
+          },
+          {
+            id: 'ap-15',
+            title: 'Phone check · open all live ticket vouchers',
+            priority: true,
+            category: 'Before departure',
+            note: 'Import the private ticket pack on the phone you will carry and test it offline. Sign in to FunNow and Klook, open the NARA redemption code and both Dec 12 Klook vouchers for all three people. The saved Klook PDFs show voucher numbers. Use the voucher QRs and follow Citybus staff instructions for the issued ticket or live boarding QR. For paid TRA 145, open the tickets in TR e-booking or collect paper tickets with the booking passport.'
+          },
+          {
+            id: 'ap-14',
+            title: 'Taipei · collect both THSR journeys and match the Dec 4 train',
+            priority: true,
+            category: 'Before Dec 4',
+            note: 'At a staffed Taipei Main THSR counter, show the reservation references in Plan → Bookings, all three original passports and short-stay entry documents. Check that both outbound reservations have the same train number, date and departure. Ask for nearby seats before printing. Collect Dec 8 train 622 tickets too. Use the printed Dec 4 time to set your alarm and shift the Zuoying morning if needed.'
+          },
+          {
+            id: 'ap-16',
+            title: 'Weather and operator checks for the active days',
+            category: 'Recommended',
+            note: 'Check official trail notices and the forecast before Qixing (Dec 1), Teapot (Dec 2), Shoushan (Dec 7), Lion Rock (Dec 10) and Lantau Peak (Dec 11). Check the Dec 3 sports center public sessions, Dec 10 Campus walk-in availability, and Dec 7 shrimp-fishing hours only if you plan to go. Use the indoor or low-elevation alternatives in each day’s guide.'
+          },
+          {
             id: 'ap-1',
-            title: 'Taiwan Online Arrival Card (TWAC) · opens Nov 22',
-            note: 'Submit online within 7 days before arrival at the official NIA site: for your Nov 29 arrival that opens on Nov 22. Paper cards are discontinued; immigration retrieves TWAC electronically upon passport scan.'
+            title: 'Taiwan Online Arrival Card (TWAC)',
+            confirmed: true,
+            note: 'All three arrival cards were submitted. Keep the confirmation emails accessible in case immigration asks. Submit again only if you need to correct a traveler’s details.'
+          },
+          {
+            id: 'ap-12',
+            title: 'Tripool cash rebate registration',
+            confirmed: true,
+            note: 'Registration for all three rides completed.'
           },
           {
             id: 'ap-2',
@@ -245,8 +279,9 @@ function getStorage(key, fallback) {
           },
           {
             id: 'ap-5',
-            title: 'Lock In Hotel Vouchers & Keys',
-            note: 'All 3 bases confirmed: Via Hotel (Taipei), Airline Inn Kaohsiung Station (Family Room), and Sasa Inn (Hong Kong Deluxe Triple).'
+            title: 'Save the three hotel vouchers on your phone',
+            category: 'Before departure',
+            note: 'Open the confirmations for Via Hotel (Nov 29–Dec 4), Airline Inn Kaohsiung Station (Dec 4–8) and Sasa Inn (Dec 8–13). Check the room for three, property address and arrival instructions, then save an offline copy. Ask Airline Inn whether it can take bags before check-in if Zuoying storage is full.'
           },
           {
             id: 'ap-6',
@@ -270,23 +305,21 @@ function getStorage(key, fallback) {
           },
           {
             id: 'ap-8',
-            title: 'Watch 2026 Asia Winter Baseball League · 留意冬季聯盟',
-            note: 'When the official 2026 schedule is published, check Dec 4–7 for a Kaohsiung-area game at Cheng Ching Lake (CCL) or Kaohsiung Li De (KLD). Add a game only if its exact start time cleanly replaces a weaker block; do not compromise the Dec 6 charter day, the Ten Drum day or the evening shrimp fishing.'
+            title: 'Winter baseball schedule checked',
+            confirmed: true,
+            category: 'Schedule checked',
+            note: 'The Dec 4–6 games are at the Asia-Pacific Main Stadium in Tainan. None fit the Kaohsiung stay without changing an existing day. Keep Ten Drum on Dec 5 and Maolin/Qishan on Dec 6.'
+          },
+          {
+            id: 'ap-17',
+            title: 'Taiwan repeat-visitor draw window checked',
+            confirmed: true,
+            category: 'Deadline passed',
+            note: 'The official draw requires registration 7–90 days before arrival. The window for Nov 29 has passed. If you registered earlier, check your inbox for results and follow the official instructions on arrival.'
           }
         ],
 
         bookings: [
-          {
-            id: 'b-23',
-            onDay: false,
-            title: 'Return to Taiwan, Double Your Luck — Eligibility Check',
-            titleTc: '重遊臺灣・福氣加倍・資格確認與登錄',
-            eventDate: 'Taiwan arrival: Sun, Nov 29',
-            openDate: 'Open now · register 7–90 days before arrival',
-            cost: 'Free',
-            url: 'https://5000.taiwan.net.tw/index_en.html',
-            notes: 'Needs one traveller who entered Taiwan between Jan 1, 2023 and registration; each can add one friend who hasn\'t. Registration for Nov 29 is open. Mark done once registered or ruled out.'
-          },
           {
             id: 'b-28',
             title: 'Lengshuikeng Pickup → Beitou (Qixing Day)',
@@ -310,9 +343,10 @@ function getStorage(key, fallback) {
             title: 'Dec 2 Private Driver — Shifen · Teapot Mountain · Jiufen (~10 h)',
             titleTc: '包車：十分・茶壺山・九份（約10小時）',
             eventDate: 'Wed, Dec 02 (8:30 AM pickup – ~5:30 PM back in Taipei)',
-            openDate: 'Book Ahead',
+            openDate: 'Confirmed',
+            confirmed: true,
             cost: '~US$45–65/person split three ways',
-            notes: '10 hours from Via Hotel; back ~5:30 PM leaves an hour spare. Compare Uber Hourly, Tripool, KKday, Klook. Tripool overtime: NT$500 per 30 min, cash. Send the route: Shifen Waterfall → Quanji Temple / Teapot Mountain → Golden Waterfall → Jiufen → Taipei.',
+            notes: 'Confirmed Tripool pickup at 8:30 AM from Via Hotel. Share Shifen → Jinguashi → Golden Waterfall → Jiufen with the driver. Check Teapot Mountain access locally and use the Gold Museum area if closed. The booked drop is at NARA’s Da’an address. The charter covers 10 hours and 300 km.',
             ticketUse: {
               refLabel: "Tripool booking reference",
               steps: [
@@ -328,7 +362,8 @@ function getStorage(key, fallback) {
             title: 'NARA Thai Massage: 120-min Traditional Bodywork',
             titleTc: 'NARA 泰式養生館・120分鐘傳統泰式',
             eventDate: 'Wed, Dec 02 (8:30 PM – 10:30 PM)',
-            openDate: 'Book Ahead',
+            openDate: 'Confirmed',
+            confirmed: true,
             cost: 'NT$4,500 paid for 3',
             notes: 'Open FunNow Booking Detail and show the redeem code for the 8:30 PM appointment. The saved screenshot is a backup.',
             ticketUse: {
@@ -353,21 +388,22 @@ function getStorage(key, fallback) {
             id: 'b-04',
             title: 'Taipei 101 Observatory (89F)',
             titleTc: '台北101觀景台',
-            eventDate: 'Thu, Dec 03 (~2:20 PM)',
-            openDate: 'Check ticket options (standard 89F; no Skyline 460)',
+            eventDate: 'Thu, Dec 03 (~2:40 PM)',
+            openDate: 'Optional advance ticket · buy after checking visibility',
             cost: 'NT$600 adult (≈ US$18)',
             url: 'https://www.taipei-101.com.tw/',
-            notes: '89F only; buy online or at the counter.'
+            notes: 'Buy standard 89F admission at the counter or online. Leave the slot flexible for range delays and poor visibility.'
           },
           {
             id: 'b-02',
             title: 'THSR Bullet Train: Taipei → Zuoying',
             titleTc: '台灣高鐵：台北站 → 左營站',
             eventDate: 'Fri, Dec 04 (check departure on your THSR reservation)',
-            openDate: '2026-11-06',
+            openDate: 'Confirmed',
+            confirmed: true,
             cost: 'NT$1,490/person',
             url: 'https://www.thsrc.com.tw/',
-            notes: 'Three travelers across two reservations. At the Taipei Main THSR counter, show both reservation numbers, original passports and valid short-term entry documents. Ask whether all three seats can be placed together.',
+            notes: 'Three travelers across two reservations. At the Taipei Main THSR counter, show both reservation numbers, original passports and valid short-term entry documents. Check both reservations are for the same train. Ask whether all three seats can be placed together before printing.',
             ticketUse: {
               refLabel: "THSR reservation numbers",
               steps: [
@@ -404,10 +440,10 @@ function getStorage(key, fallback) {
             title: 'Ten Drum Cultural Village — Online Ticket',
             titleTc: '十鼓文創園區・線上購票',
             eventDate: 'Sat, Dec 05 (9:30 AM opening)',
-            openDate: 'Book Ahead',
+            openDate: 'Optional advance ticket · walk-up admission available',
             cost: 'NT$458 online (NT$509 at the gate)',
             url: 'https://tendrum.com.tw/TpLandTicket/zt',
-            notes: 'Online price via Ten Drum\'s LINE; includes one drum show. Sat 9:30 AM – 5:50 PM.'
+            notes: 'Buy three admission tickets online or at the gate. Each includes one show. Ask for the 3:00 PM performance when you enter.'
           },
           {
             id: 'b-35',
@@ -434,9 +470,10 @@ function getStorage(key, fallback) {
             title: 'Dec 6 Private Charter — Maolin · Qishan (12 h)',
             titleTc: '包車：茂林・旗山・瑞豐（12小時）',
             eventDate: 'Sun, Dec 06 (7:15 AM pickup, 12 hours)',
-            openDate: 'Book Ahead',
+            openDate: 'Confirmed',
+            confirmed: true,
             cost: '~US$55–65/person split three ways',
-            notes: 'Book 12 hours (10 ends at 5:15 PM; procession times unpublished). Tripool (overtime NT$500 per 30 min), KKday / Klook or 55688 — not Uber Hourly. Tell the driver the Mazu timing may move.',
+            notes: 'Confirmed 7:15 AM pickup at Airline Inn. Share Maolin → Qishan with the driver. The booked drop is Ruifeng Night Market, within 12 hours and 350 km. Use the latest procession route to choose the Qishan drop-off. Treat Moon World as optional.',
             ticketUse: {
               refLabel: "Tripool booking reference",
               steps: [
@@ -464,7 +501,7 @@ function getStorage(key, fallback) {
             title: 'Qingshan King Procession Route (Nov 30)',
             titleTc: '艋舺青山王祭・遶境路線',
             eventDate: 'Mon, Nov 30',
-            openDate: 'Watch for the published route (Nov 28–30)',
+            openDate: 'Route published · check the procession’s live position Nov 30',
             cost: 'Free',
             url: 'https://www.travel.taipei/zh-tw/event-calendar/details/66400',
             notes: 'Route posted Oct 20: troupes leave 9:00 AM from Lane 170, Dali Street; palanquin 11:00 AM. Intercept it on the move.'
@@ -484,10 +521,11 @@ function getStorage(key, fallback) {
             title: 'THSR Bullet Train: Zuoying → Taoyuan',
             titleTc: '台灣高鐵：左營站 → 桃園站',
             eventDate: 'Tue, Dec 08 (train 0622, 9:35 AM)',
-            openDate: '2026-11-10',
+            openDate: 'Confirmed',
+            confirmed: true,
             cost: 'NT$1,330/person',
             url: 'https://www.thsrc.com.tw/',
-            notes: 'Train 0622: Zuoying 9:35 AM → Taoyuan 11:09; 11:17 Airport MRT reaches T1 ~11:36, before the 12:20 counter close for CX495. Car 5, seats 16A–16C. Show the THSR reservation number, original passports and valid short-term entry documents at the counter.',
+            notes: 'Train 622: Zuoying 9:35 AM → Taoyuan 11:09 AM, Car 5 seats 16A–16C. Go straight to the next airport-bound MRT stopping at A12 Terminal 1. If rail is disrupted, compare the taxi ETA immediately. Cathay staffed check-in closes at 12:20 PM.',
             ticketUse: {
               refLabel: "THSR reservation number",
               steps: [
@@ -521,7 +559,8 @@ function getStorage(key, fallback) {
             title: 'Yat Tung Heen — Michelin-Star Dim Sum Brunch',
             titleTc: '逸東軒・米芝蓮一星點心',
             eventDate: 'Sat, Dec 12 (10:00 AM)',
-            openDate: 'Book / Confirm Ahead',
+            openDate: 'Confirmed',
+            confirmed: true,
             cost: '~US$30–40/person à la carte',
             notes: 'Confirmed for 3 at 10:00 AM. Give the reservation name to the host or show the saved confirmation. The restaurant holds the table for 10 minutes.',
             ticketUse: {
@@ -575,7 +614,7 @@ function getStorage(key, fallback) {
                 title: 'Arrive at JFK Terminal 8 (Cathay Pacific Desk)',
                 titleTc: '甘迺迪國際機場第八航站樓',
                 icon: 'plane-takeoff',
-                notes: '9:00 AM CX841 to HKG; tag all three bags through to TPE. No published counter-closing time; boarding pass and screens are final.',
+                notes: '9:00 AM CX841 to HKG. Cathay lists Terminal 8 and a check-in cutoff 60 minutes before departure (8:00 AM for this flight). Confirm onward CX472 and TPE bag tags at the desk.',
                 navigateTo: 'Terminal 8, John F. Kennedy International Airport, Queens, NY',
                 guide: {
                   intro: 'Terminal 8 departure flow for CX841 nonstop to Hong Kong with baggage through-check to Taipei.',
@@ -586,7 +625,7 @@ function getStorage(key, fallback) {
                     },
                     {
                       label: 'TWAC cards',
-                      detail: 'All three filed; valid within 7 days of arrival (from ~Nov 23).'
+                      detail: 'All three TWAC forms were submitted. Keep your passports handy and check that the submitted arrival details still match the flight.'
                     },
                     {
                       label: 'Check in',
@@ -674,7 +713,7 @@ function getStorage(key, fallback) {
                     },
                     {
                       label: 'To gate',
-                      detail: 'Check CX472 gate on screens or app; bags through to TPE.'
+                      detail: 'Stay airside and check the CX472 gate on transfer screens. If delayed or missing an onward boarding pass, ask Cathay at the transfer desk.'
                     }
                   ]
                 }
@@ -1729,7 +1768,7 @@ function getStorage(key, fallback) {
                 title: 'Private Driver Pickup at Via Hotel → Shifen',
                 titleTc: '包車飯店出發 → 十分',
                 icon: 'car',
-                notes: 'Driver ~10 hours (8:30 AM – 6:30 PM). Overtime: Tripool NT$500 per extra 30 min, cash to driver; don\'t cut Jiufen.',
+                notes: 'Confirmed Tripool pickup at 8:30 AM from Via Hotel. Check the car plate the evening before. The charter is booked to drop at NARA in Da’an. Leave Jiufen by about 4:00 PM and keep the 8:20 PM massage check-in target.',
                 navigateTo: '台北市中正區重慶南路一段60號',
                 addressTc: '台北市中正區重慶南路一段60號',
                 guide: {
@@ -1829,7 +1868,7 @@ function getStorage(key, fallback) {
                 title: 'Teapot Mountain / Jinguashi Mining Landscape',
                 titleTc: '無耳茶壺山・金瓜石礦山地景',
                 icon: 'mountain',
-                notes: 'Quanji Temple → ridge → pavilion → Teapot rock → back; free, 24 hours. 1.5–2 hours round trip; window is tight.',
+                notes: 'Allow 1.5–2 hours out and back. The district’s published repair closure ran through Nov 15. Check signs or ask the driver about current access. If closed or wet, stay around Quanji Temple and the Gold Museum.',
                 navigateTo: '無耳茶壺山登山口',
                 addressTc: '新北市瑞芳區金瓜石祈堂路53號（勸濟堂旁登山口）',
                 guide: {
@@ -1914,14 +1953,14 @@ function getStorage(key, fallback) {
                 title: 'Private Driver Back to Taipei',
                 titleTc: '包車返回台北',
                 icon: 'car',
-                notes: 'Default drop near NARA, not the hotel. NARA: 6-min walk from MRT Zhongxiao Dunhua; slot held 10 min.',
-                navigateTo: '台北市中正區重慶南路一段60號',
-                addressTc: '台北市中正區重慶南路一段60號',
+                notes: 'Tripool’s booked drop is the NARA address in Da’an. For Zhong Nan dinner, allow another short ride. If traffic is heavy, eat near NARA and check in at 8:20 PM.',
+                navigateTo: '台北市大安區仁愛路四段345巷4弄19號',
+                addressTc: '台北市大安區仁愛路四段345巷4弄19號',
                 guide: {
                   steps: [
                     {
                       label: 'Drop-off',
-                      detail: '仁愛路四段345巷4弄19號 area; via hotel (重慶南路一段60號) only if traffic light.'
+                      detail: 'Get out at NARA, 仁愛路四段345巷4弄19號. If you want another stop, agree it with the driver before the charter ends.'
                     },
                     {
                       label: 'In car',
@@ -1935,7 +1974,7 @@ function getStorage(key, fallback) {
                 }
               },
               {
-                time: '5:45 PM – 6:40 PM',
+                time: '~5:55 PM – 6:45 PM',
                 title: 'Dinner — Zhong Nan Restaurant (忠南飯館)',
                 titleTc: '忠南飯館・家常台菜',
                 icon: 'utensils',
@@ -1964,7 +2003,7 @@ function getStorage(key, fallback) {
                 addressTc: '台北市大安區仁愛路三段88號'
               },
               {
-                time: '6:40 PM – 7:45 PM',
+                time: '6:45 PM – 7:45 PM',
                 title: 'East District / Da\'an Walk & Coffee',
                 titleTc: '東區・大安散步・咖啡',
                 icon: 'footprints',
@@ -2230,7 +2269,7 @@ function getStorage(key, fallback) {
                 }
               },
               {
-                time: '2:20 PM – 3:10 PM',
+                time: '~2:40 PM – 3:30 PM',
                 title: 'Taipei 101 Observatory (89F)',
                 titleTc: '台北101觀景台（89樓）',
                 icon: 'eye',
@@ -2259,18 +2298,18 @@ function getStorage(key, fallback) {
                 }
               },
               {
-                time: '3:20 PM – 4:40 PM',
+                time: '~3:45 PM – 4:45 PM',
                 title: 'Elephant Mountain — Golden Hour & Dusk',
                 titleTc: '象山步道・黃金時刻與黃昏',
                 icon: 'footprints',
-                notes: 'Free; skip side trails. Works to April 2027: original trailhead shut 8:00 AM – 5:00 PM, so use Lingyun Temple (靈雲宮).',
-                navigateTo: '象山步道 台北市信義區信義路五段150巷22弄',
-                addressTc: '台北市信義區信義路五段150巷22弄',
+                notes: 'Free. If the range or observatory runs late, choose one viewpoint. Use the signed Lingyun Temple diversion during works and turn around early enough to descend before dark.',
+                navigateTo: '象山步道 靈雲宮 台北市信義區',
+                addressTc: '台北市信義區 象山靈雲宮',
                 guide: {
                   steps: [
                     {
                       label: 'Route',
-                      detail: 'Xiangshan Exit 2, via Lane 150, to Alley 22 trailhead (~14 min).'
+                      detail: 'From Xiangshan Exit 2, walk to Lingyun Temple and follow the signed diversion. The approach takes longer than the usual Alley 22 entrance.'
                     },
                     {
                       label: 'Fenced?',
@@ -2342,14 +2381,14 @@ function getStorage(key, fallback) {
                 title: 'Taipei Christmas — Opening Night',
                 titleTc: '台北聖誕節・開幕夜',
                 icon: 'party-popper',
-                notes: '2026臺北耶誕愛無限 (Dec 3 – Jan 1): free lights in Daan Forest Park plus concert. Lights 30–45 min; ~1 hour if concert good.',
+                notes: 'Free lights at Daan Forest Park and the MRT Sunlight Hall, 5:00–10:00 PM. The Dec 3 lighting ceremony ends at 6:35 PM. The 7:00 PM stop is for the lights. The public concert is Dec 12.',
                 navigateTo: '大安森林公園 新生南路二段1號',
                 addressTc: '台北市大安區新生南路二段1號',
                 guide: {
                   steps: [
                     {
                       label: 'Before',
-                      detail: 'Check Taipei Travel event page for concert time a few days ahead.'
+                      detail: 'If you want the Dec 3 ceremony at 5:30 PM in the MRT Sunlight Hall, go straight there after Xinyi and move Raohe to afterward.'
                     },
                     {
                       label: 'Arrive',
@@ -2434,7 +2473,7 @@ function getStorage(key, fallback) {
                     },
                     {
                       label: 'Tonight',
-                      detail: 'Pack: checkout 8:05 AM for THSR south.'
+                      detail: 'Pack and set checkout based on the actual train printed on both Dec 4 THSR tickets.'
                     }
                   ]
                 }
@@ -2468,14 +2507,14 @@ function getStorage(key, fallback) {
             rainBackupAvailable: true,
             easyPlan: 'Tired after the train: bouldering ~75–90 min, brisk Pier-2, shorter harbour walk.',
             rainPlan: 'No kart: longer Pier-2 / harbour dinner, E7PLAY earlier. E7PLAY packed: Liuhe and harbour walk.',
-            leaveByTime: '8:05 AM checkout',
+            leaveByTime: 'Leave hotel 45 min before the printed THSR departure',
             timeline: [
               {
-                time: '8:05 AM – 8:40 AM',
+                time: '~8:00 AM · set from your ticket',
                 title: 'Checkout → Taipei Main → THSR Boarding',
                 titleTc: '退房 → 台北車站 → 高鐵上車',
                 icon: 'luggage',
-                notes: 'Walk to THSR Taipei (underground, linked to TRA concourse). Train 0615 at 8:46 AM; fallback 1307 at 9:01 AM or 0207 at 8:31 AM.',
+                notes: 'Walk to the THSR concourse at Taipei Main. Use the train number and departure printed on both reservations. Collect both journeys before this morning if possible.',
                 navigateTo: 'Taipei Main Station (HSR Gates), Zhongzheng District, Taipei',
                 guide: {
                   steps: [
@@ -2489,7 +2528,7 @@ function getStorage(key, fallback) {
                     },
                     {
                       label: 'Tickets',
-                      detail: 'Collect by 8:35 AM; valid only for printed date and train.'
+                      detail: 'Check the date, train, car and seat on every ticket. If you still need to collect them, leave earlier to allow for a staffed-counter queue.'
                     },
                     {
                       label: 'Luggage',
@@ -2499,21 +2538,21 @@ function getStorage(key, fallback) {
                 }
               },
               {
-                time: '~8:46 AM – 10:45 AM',
+                time: '~8:45 AM · planning placeholder',
                 title: 'THSR: Taipei → Zuoying',
                 titleTc: '台灣高鐵：台北 → 左營',
                 icon: 'train',
-                notes: 'Dec 4: 0615 8:46 AM → 10:45 AM; 1307 9:01 AM → 11:00 AM. Standard reserved NT$1,490 each; your ticket is authoritative.',
+                notes: 'Three seats across two reservations. Departure and arrival follow the printed tickets. Lunch and bouldering times assume a late-morning arrival and can slide.',
                 noMap: true,
                 guide: {
                   steps: [
                     {
                       label: 'Board',
-                      detail: 'Car and seat on ticket; non-reserved cars 10–12 (9–12 on 0615).'
+                      detail: 'Use the assigned car and seat on each ticket. If the party is split, meet at the concourse after arrival.'
                     },
                     {
                       label: 'Seats',
-                      detail: 'Swivel a row 180° to face each other.'
+                      detail: 'If all travelers are on the same train, ask THSR staff about seats close together before pickup.'
                     },
                     {
                       label: 'On board',
@@ -2541,7 +2580,7 @@ function getStorage(key, fallback) {
                     },
                     {
                       label: 'Big bags',
-                      detail: 'Don\'t fit? Use Baggage Storage.'
+                      detail: 'If lockers do not fit, ask at Baggage Storage. Confirm an early hotel bag drop as a fallback.'
                     },
                     {
                       label: 'Then',
@@ -2886,7 +2925,7 @@ function getStorage(key, fallback) {
                 }
               },
               {
-                time: '~9:20 AM – 9:30 AM',
+                time: '~9:20 AM – 9:40 AM',
                 title: 'Bao\'an Station → Ten Drum (walk or short taxi)',
                 titleTc: '保安站 → 十鼓文創園區',
                 icon: 'footprints',
@@ -2907,7 +2946,7 @@ function getStorage(key, fallback) {
                 }
               },
               {
-                time: '9:30 AM – 3:30 PM',
+                time: '~9:40 AM – 3:30 PM',
                 title: 'Ten Drum Cultural Village',
                 titleTc: '十鼓文創園區',
                 icon: 'drum',
@@ -2918,8 +2957,8 @@ function getStorage(key, fallback) {
                   intro: 'Multiple mini-activities, not a museum.',
                   steps: [
                     {
-                      label: '9:30 AM',
-                      detail: 'Exchange tickets at booth; book 3:00 PM show seats; sign extreme-activity consent.'
+                      label: 'On arrival',
+                      detail: 'Buy or exchange admission at the booth, ask for three seats at the 3:00 PM show and complete the waiver only if you want the adventure facilities.'
                     },
                     {
                       label: 'Morning',
@@ -2991,11 +3030,11 @@ function getStorage(key, fallback) {
                 }
               },
               {
-                time: '5:15 PM – 6:45 PM',
+                time: '5:15 PM onward · leave by 9:45 PM',
                 title: 'Wusheng Night Market — Food & Games',
                 titleTc: '武聖夜市・小吃與遊戲',
                 icon: 'store',
-                notes: '75–90 min max; don\'t walk all stalls. Open Wednesday, Friday, Saturday 5:00 PM – midnight.',
+                notes: 'Spend about 75–90 min on games and food. Then linger, find a seat for a drink nearby or head to Tainan Station early. Keep the 9:45 PM taxi target for the paid 10:29 PM train.',
                 navigateTo: '武聖夜市 台南',
                 addressTc: '台南市中西區武聖路69巷與光賢街口',
                 guide: {
@@ -3038,7 +3077,7 @@ function getStorage(key, fallback) {
                     },
                     {
                       label: 'Late fallback',
-                      detail: 'Tze-Chiang 9:54, 10:29, 11:22 PM; last 11:46 PM (arrives 12:21 AM).'
+                      detail: 'If you miss train 145, ask TRA staff about the next available departure and ticket rules. Keep the Dec 6 7:15 AM charter in mind.'
                     }
                   ]
                 }
@@ -3122,7 +3161,7 @@ function getStorage(key, fallback) {
                 title: 'Private Charter Pickup → Maolin',
                 titleTc: '包車出發 → 茂林',
                 icon: 'car',
-                notes: 'Driver collects 7:15 AM outside Airline Inn (建國三路33號); charter ends ~7:15 PM. Butterflies best until ~11 AM – don\'t delay.',
+                notes: 'Driver collects 7:15 AM outside Airline Inn (建國三路33號). Booked drop is Ruifeng Night Market by the end of the 12-hour charter, around 7:15 PM. Visit the butterfly area first.',
                 navigateTo: '高雄市三民區建國三路33號',
                 addressTc: '高雄市三民區建國三路33號',
                 guide: {
@@ -3316,7 +3355,7 @@ function getStorage(key, fallback) {
                     },
                     {
                       label: 'Leave by',
-                      detail: '4:30 PM for the 5:15 PM Ruifeng drop.'
+                      detail: 'Leave around 5:00 PM or earlier to preserve the Ruifeng transfer. Drop Moon World first if the procession runs late.'
                     }
                   ]
                 }
@@ -3326,9 +3365,9 @@ function getStorage(key, fallback) {
                 title: 'Driver Back to Kaohsiung (or Stay in Qishan)',
                 titleTc: '包車送達瑞豐夜市（情境A）',
                 icon: 'car',
-                notes: 'Procession still excellent: stay and eat in Qishan. Otherwise drop at Ruifeng or hotel before ~7:15 PM.',
-                navigateTo: '高雄市三民區建國三路33號',
-                addressTc: '高雄市三民區建國三路33號',
+                notes: 'Booked drop is Ruifeng Night Market. If you decide to stay for the procession, agree the revised drop-off with the driver and arrange your own return if needed.',
+                navigateTo: '高雄市左營區南屏路／裕誠路 瑞豐夜市',
+                addressTc: '高雄市左營區南屏路／裕誠路 瑞豐夜市',
                 guide: {
                   steps: [
                     {
@@ -3467,7 +3506,7 @@ function getStorage(key, fallback) {
             foodRecommendation: 'Early breakfast → Maolin market snacks → Qishan lunch → Qishan dinner, or Ruifeng (曾氏福建炒麵・天使雞排) if procession ends early',
             proteinHeadline: '50 g whey · food ~100 g',
             proteinPlan: '25 g whey before pickup + 25 g tonight; meaty Qishan lunch, grilled-meat dinner, soy milk in car.',
-            insiderTip: 'Book a 12-hour charter, not 10: Tripool, KKday / Klook or 55688, ~US$55–65 each. Not Uber Hourly.'
+            insiderTip: 'Your Tripool charter is confirmed for 7:15 AM with drop-off at Ruifeng. Agree any change of drop-off with the driver before the trip ends.'
           },
           {
             id: 'day-10',
@@ -3928,11 +3967,11 @@ function getStorage(key, fallback) {
                 }
               },
               {
-                time: '~11:17 AM – 11:36 AM',
+                time: 'From 11:09 AM · next airport MRT',
                 title: 'Taoyuan Airport MRT: THSR → TPE Terminal 1',
                 titleTc: '桃園機場捷運：高鐵桃園站 A18 → 第一航廈 A12',
                 icon: 'train',
-                notes: '11:17 AM from A18 reaches T1 (A12) ~11:36 AM; Cathay counters close 12:20 PM. Commuter trains at :02, :17, :32, :47.',
+                notes: 'Head straight to A18. Use the next train shown stopping at A12 Terminal 1. The commuter ride takes about 19 minutes. If service is disrupted or the wait is long, compare a taxi to T1 immediately.',
                 navigateTo: 'THSR Taoyuan Station (Metro Transfer), Zhongli District',
                 guide: {
                   steps: [
@@ -3946,11 +3985,11 @@ function getStorage(key, fallback) {
                     },
                     {
                       label: 'Board',
-                      detail: 'Commuter train; purple express skips A18 10:30 AM – ~5:00 PM.'
+                      detail: 'Travel toward Taipei Main and check the platform display for A12 Airport Terminal 1. Take the first service that stops there.'
                     },
                     {
                       label: 'Get off',
-                      detail: 'A12 Terminal 1, 19 min. On 0618 THSR: 10:47 AM train, arrives 11:06 AM.'
+                      detail: 'Get off at A12, go straight to Cathay at Counter 4 and use the staffed desk if the self-service cutoff has passed.'
                     }
                   ]
                 }
@@ -3960,13 +3999,13 @@ function getStorage(key, fallback) {
                 title: 'Check-in, Airside Lunch, Gate',
                 titleTc: '報到・管制區午餐・登機門',
                 icon: 'plane',
-                notes: 'Cathay T1 counters 10:20 AM – 12:20 PM; kiosks and bag drop close 12:10 PM.',
+                notes: 'Cathay T1 Counter 4 closes at 12:20 PM for the 1:20 PM departure. Self-service cutoff is 12:10 PM. Head straight to the counter, then security and the gate.',
                 noMap: true,
                 guide: {
                   steps: [
                     {
                       label: 'Before',
-                      detail: 'Check in online in Kaohsiung: bag drop only.'
+                      detail: 'Check in online in Kaohsiung and save boarding passes for all three. Be ready for document checks.'
                     },
                     {
                       label: 'Bag drop',
@@ -3978,7 +4017,7 @@ function getStorage(key, fallback) {
                     },
                     {
                       label: 'Lunch',
-                      detail: '3F airside: Hómee RICE or Burger King (or Guiji, COMEME, Gontran Cherrier).'
+                      detail: 'Buy a quick bite after security only if boarding time allows.'
                     }
                   ]
                 }
@@ -4399,7 +4438,7 @@ function getStorage(key, fallback) {
                 title: 'Flexible Until Your Racing Window',
                 titleTc: '彈性時間（等賽馬）',
                 icon: 'clock',
-                notes: 'First race 6:40 or 7:10 PM per race card; gates open 2 hours before (earlier tonight).',
+                notes: 'HKJC confirms the Dec 9 IJC at Happy Valley. Check the Dec 9 racecard for the first post and exact IJC race times before leaving Wan Chai.',
                 noMap: true,
                 guide: {
                   steps: [
@@ -4427,7 +4466,7 @@ function getStorage(key, fallback) {
                 title: 'Happy Valley — International Jockeys\' Championship',
                 titleTc: '跑馬地馬場・國際騎師錦標賽',
                 icon: 'trophy',
-                notes: 'Dec 9: nine races, last ~11:00 PM. Public enclosure free for visitors 18+ with valid travel documents – bring passports.',
+                notes: 'HKJC confirms a Dec 9 night meeting. Bring all three passports for free tourist entry to the Public Enclosure (18+). Use the racecard for final start and finish times.',
                 navigateTo: '香港跑馬地黃泥涌道',
                 addressTc: '香港跑馬地黃泥涌道',
                 guide: {
@@ -4557,13 +4596,27 @@ function getStorage(key, fallback) {
                 notes: "From Sasa Inn, walk to East Tsim Sha Tsui. Take the Tuen Ma Line toward Wu Kai Sha to Diamond Hill, then green minibus 19M to Shatin Pass Estate.",
                 navigateTo: "鑽石山站公共運輸交匯處",
                 guide: {
+                  intro: "Reach the eastern trail approach by public transport.",
                   steps: [
                     {
-                      label: "At Diamond Hill",
-                      detail: "Follow signs for the public transport interchange and board 19M towards Shatin Pass Estate. The minibus terminates below the trail approach."
+                      label: "At 9:00 AM",
+                      detail: "Leave Sasa Inn with water, a snack and the offline trail map. Follow signs for East Tsim Sha Tsui (尖東), the Tuen Ma Line station."
+                    },
+                    {
+                      label: "Ride the Tuen Ma Line",
+                      detail: "Board toward Wu Kai Sha (烏溪沙) and get off at Diamond Hill (鑽石山)."
+                    },
+                    {
+                      label: "Switch to minibus 19M",
+                      detail: "Follow signs for the public transport interchange. Board the green 19M marked Shatin Pass Estate (沙田坳邨), and ride to its terminus on Tsz Wan Shan Road."
+                    },
+                    {
+                      label: "Start the hike there",
+                      detail: "Get off at Shatin Pass Estate. Continue uphill on foot towards Shatin Pass Road and Lion Pavilion."
                     }
                   ]
-                }
+                },
+                exitTo: "沙田坳邨 19M小巴總站 慈雲山道 香港"
               },
               {
                 time: "9:55 AM – 1:40 PM",
@@ -4573,18 +4626,32 @@ function getStorage(key, fallback) {
                 notes: "Walk uphill from the minibus terminus to Shatin Pass and Lion Pavilion. Follow MacLehose Trail Section 5 west, then take the signed descent toward Lion Rock Park.",
                 navigateTo: "沙田坳道 獅子亭",
                 guide: {
+                  intro: "A one-way ridge hike through Lion Rock Country Park with a Kowloon skyline viewpoint.",
                   steps: [
                     {
-                      label: "Summit",
-                      detail: "Carry 1–1.5 L of water each. Skip the exposed summit spur in wet, windy or low-visibility conditions."
+                      label: "From the 19M terminus",
+                      detail: "Walk uphill towards Shatin Pass Road (沙田坳道) and Lion Pavilion (獅子亭). The minibus drop-off is below the trailhead."
                     },
                     {
-                      label: "Exit",
-                      detail: "Descend to Lion Rock Park and continue to Ma Chai Hang Recreation Ground for the bus."
+                      label: "Follow the ridge route",
+                      detail: "At Shatin Pass, follow MacLehose Trail Section 5 west towards Lion Rock and Kowloon Pass. Keep the route map open at junctions."
+                    },
+                    {
+                      label: "Choose the summit spur",
+                      detail: "In clear, dry conditions, follow the signed Lion Rock summit spur. It is steep and exposed. Skip it if footing, wind or visibility is poor."
+                    },
+                    {
+                      label: "Descend via Kowloon Pass",
+                      detail: "Continue west to Reunification Pavilion (回歸亭) at Kowloon Pass. Follow the signed descent towards Lion Rock Park (獅子山公園)."
+                    },
+                    {
+                      label: "Finish for the bus",
+                      detail: "Leave the park towards Chuk Yuen Road and continue to Ma Chai Hang Recreation Ground. The published one-way route is about 4.5 km and 4 hours, so trim summit time if you are behind."
                     }
                   ]
                 },
-                exitTo: "獅子山公園"
+                exitTo: "獅子山公園",
+                arrivalMode: "walking"
               },
               {
                 time: "1:40 PM – 2:15 PM",
@@ -4592,7 +4659,24 @@ function getStorage(key, fallback) {
                 titleTc: "巴士前往九龍寨城公園",
                 icon: "bus",
                 notes: "From Ma Chai Hang Recreation Ground, take KMB 11K toward Hung Hom or route 1 toward Tsim Sha Tsui. Get off at Kowloon Walled City Park.",
-                navigateTo: "九龍寨城公園"
+                navigateTo: "九龍寨城公園",
+                guide: {
+                  intro: "Use the bus to cross from the trail exit to Kowloon City.",
+                  steps: [
+                    {
+                      label: "Find the correct stop",
+                      detail: "From Lion Rock Park, use the map to reach Ma Chai Hang Recreation Ground (馬仔坑遊樂場). Check the stop pole or live arrivals for buses headed away from Chuk Yuen Estate."
+                    },
+                    {
+                      label: "Board",
+                      detail: "Take KMB 11K toward Hung Hom Station, or KMB 1 toward Tsim Sha Tsui Ferry Pier. Tap Octopus when boarding."
+                    },
+                    {
+                      label: "Get off at the park",
+                      detail: "Alight at Kowloon Walled City Park (九龍寨城公園). Walk into the park and follow signs to the Yamen (衙門) ticket counter."
+                    }
+                  ]
+                }
               },
               {
                 time: "2:15 PM – 3:45 PM",
@@ -4602,18 +4686,23 @@ function getStorage(key, fallback) {
                 notes: "Go to the Yamen ticket counter before lunch. Take a free timed slot that fits. Eat in Kowloon City around your assigned entry time.",
                 navigateTo: "九龍寨城公園衙門",
                 guide: {
+                  intro: "Visit the recreated film sets on the former Walled City site, with Thai lunch timed around entry.",
                   steps: [
                     {
-                      label: "Timed entry",
-                      detail: "Afternoon tickets are distributed from 1:45 PM for sessions 2:00–7:00 PM. Send two people to collect three tickets, as each person can collect at most two. Return for the printed time."
+                      label: "Get the free timed tickets first",
+                      detail: "Go to the Yamen information counter. Afternoon tickets start at 1:45 PM. Two people should collect three tickets because the limit is two per person."
                     },
                     {
-                      label: "Lunch",
-                      detail: "Try Thai noodles or grilled pork in the Lung Kong Road / South Wall Road area."
+                      label: "Fit lunch around the printed time",
+                      detail: "For a near-term slot, see the exhibition first. For a later slot, get Thai noodles or grilled pork near Lung Kong Road or South Wall Road, then return before the printed time."
                     },
                     {
-                      label: "If sold out",
-                      detail: "See the park exterior and leave by 3:45 PM to protect Paint Bomber check-in."
+                      label: "Inside the exhibition",
+                      detail: "Look for the reconstructed grocery shop, dentist and the narrow alleys and rooftop scenes from Twilight of the Warriors: Walled In. Afternoon sessions are normally 15 minutes."
+                    },
+                    {
+                      label: "Protect the afternoon",
+                      detail: "If the available slot runs past your 3:45 PM departure, see the Yamen and park exterior, eat lunch, then walk to the MTR."
                     }
                   ]
                 }
@@ -4624,7 +4713,24 @@ function getStorage(key, fallback) {
                 titleTc: "宋皇臺站考古展",
                 icon: "landmark",
                 notes: "Walk to Sung Wong Toi Exit B3, tap in, and look for the Song–Yuan archaeological displays in the station concourse.",
-                navigateTo: "港鐵宋皇臺站"
+                navigateTo: "港鐵宋皇臺站",
+                guide: {
+                  intro: "See original Song–Yuan objects unearthed during station construction before boarding the train.",
+                  steps: [
+                    {
+                      label: "Walk from the park",
+                      detail: "Leave for Sung Wong Toi Station (宋皇臺站) via Carpenter Road. Enter at Exit B3."
+                    },
+                    {
+                      label: "Find the displays",
+                      detail: "Look for Treasures from Sacred Hill in the concourse. Read the labels on the Song–Yuan archaeological finds and the maritime-trade display, including ceramics and incense burners."
+                    },
+                    {
+                      label: "Continue by 4:10 PM",
+                      detail: "Follow station signs to the Tuen Ma Line platform towards Tuen Mun. Keep the stop brief if behind schedule."
+                    }
+                  ]
+                }
               },
               {
                 time: "4:10 PM – 4:45 PM",
@@ -4632,7 +4738,24 @@ function getStorage(key, fallback) {
                 titleTc: "港鐵前往油麻地",
                 icon: "train",
                 notes: "Take the Tuen Ma Line toward Tuen Mun via To Kwa Wan to Ho Man Tin. Change to the Kwun Tong Line toward Tiu Keng Leng and get off at Yau Ma Tei.",
-                navigateTo: "港鐵油麻地站"
+                navigateTo: "港鐵油麻地站",
+                guide: {
+                  intro: "One interchange for the climbing gym in Yau Ma Tei.",
+                  steps: [
+                    {
+                      label: "First train",
+                      detail: "From Sung Wong Toi, take the Tuen Ma Line toward Tuen Mun. Pass To Kwa Wan and get off at Ho Man Tin."
+                    },
+                    {
+                      label: "Change at Ho Man Tin",
+                      detail: "Follow signs for the Kwun Tong Line toward Tiu Keng Leng. Ride one stop to Yau Ma Tei (油麻地)."
+                    },
+                    {
+                      label: "Walk to the gym",
+                      detail: "Use the station street map for the Waterloo Road side. Walk west toward Canton Road and look for 600 Canton Road, then go up to 1/F."
+                    }
+                  ]
+                }
               },
               {
                 time: "4:45 PM – 5:50 PM",
@@ -4640,7 +4763,24 @@ function getStorage(key, fallback) {
                 titleTc: "油麻地 Campus Climbing 抱石",
                 icon: "mountain",
                 notes: "Bouldering at 1/F, 600 Canton Road. Check the gym’s Instagram for closures, day-pass access and shoe rental. Leave by 5:50 PM. Shorten climbing if the hike or exhibition runs late.",
-                navigateTo: "油麻地廣東道600號1樓 Campus Climbing"
+                navigateTo: "油麻地廣東道600號1樓 Campus Climbing",
+                guide: {
+                  intro: "A short indoor bouldering session before the fixed 6:30 PM booking.",
+                  steps: [
+                    {
+                      label: "Check in at 1/F",
+                      detail: "At 600 Canton Road, ask about walk-in day passes, shoe rental, and any closed sections. Check the gym’s Instagram before leaving the station."
+                    },
+                    {
+                      label: "Warm up first",
+                      detail: "After the hike, start on easy problems. Choose a few climbs each and leave time to return gear."
+                    },
+                    {
+                      label: "Hard stop at 5:50 PM",
+                      detail: "Change, pack up and leave by 5:50 PM. If you arrive late or the gym is closed, shorten or skip climbing and go to Paint Bomber."
+                    }
+                  ]
+                }
               },
               {
                 time: "5:50 PM – 6:15 PM",
@@ -4648,7 +4788,24 @@ function getStorage(key, fallback) {
                 titleTc: "小食・步行前往 Paint Bomber",
                 icon: "footprints",
                 notes: "Allow about 15–20 minutes to walk north to Mong Kok. Skip the snack if time is tight.",
-                noMap: true
+                noMap: true,
+                guide: {
+                  intro: "Walk north to Mong Kok and have a quick snack if the buffer allows.",
+                  steps: [
+                    {
+                      label: "Leave by 5:50 PM",
+                      detail: "From 600 Canton Road, head north toward Shantung Street. Use the address on the Paint Bomber check-in card for walking directions."
+                    },
+                    {
+                      label: "Keep the snack quick",
+                      detail: "Grab water or something portable only if you can reach the building around 6:15 PM."
+                    },
+                    {
+                      label: "Find the building entrance",
+                      detail: "Find 47–51 Shantung Street and take the lift to 16/F. Go to Room 1605."
+                    }
+                  ]
+                }
               },
               {
                 time: "6:15 PM – 6:30 PM",
@@ -4656,7 +4813,24 @@ function getStorage(key, fallback) {
                 titleTc: "Paint Bomber 報到",
                 icon: "clock",
                 notes: "Aim to arrive at 6:15 PM. The email requests arrival by 6:25 PM. Room 1605, Chung Kiu Commercial Building, 47–51 Shantung Street. Show your booking confirmation if asked.",
-                navigateTo: "旺角山東街47-51號中僑商業大廈1605室"
+                navigateTo: "旺角山東街47-51號中僑商業大廈1605室",
+                guide: {
+                  intro: "Check in for your confirmed three-player appointment.",
+                  steps: [
+                    {
+                      label: "Go upstairs",
+                      detail: "Room 1605, 16/F, Chung Kiu Commercial Building, 47–51 Shantung Street (旺角山東街47–51號). Aim for 6:15 PM to leave time for the lift."
+                    },
+                    {
+                      label: "Show the confirmation",
+                      detail: "Give the reservation name and show the email on the booking’s Show card if asked. The email requests arrival by 6:25 PM."
+                    },
+                    {
+                      label: "Get ready",
+                      detail: "Confirm three players with staff, ask about any balance due, and follow the briefing. The email confirms the appointment but does not show payment status."
+                    }
+                  ]
+                }
               },
               {
                 time: "6:30 PM – 8:00 PM",
@@ -4664,7 +4838,24 @@ function getStorage(key, fallback) {
                 titleTc: "Paint Bomber・三人場次",
                 icon: "gamepad-2",
                 notes: "Confirmed by email. Allow 75–90 minutes for the session.",
-                navigateTo: "旺角山東街47-51號中僑商業大廈1605室"
+                navigateTo: "旺角山東街47-51號中僑商業大廈1605室",
+                guide: {
+                  intro: "Work through five team challenges and try to disarm the paint bomb.",
+                  steps: [
+                    {
+                      label: "Gear up",
+                      detail: "Wear clothes you can move in. Staff provide a protective suit and explain the controls and rules."
+                    },
+                    {
+                      label: "Earn time as a team",
+                      detail: "Play through the stages together and use the time you earn for the final disarm challenge. The session typically takes 75–90 minutes."
+                    },
+                    {
+                      label: "Leave for dinner",
+                      detail: "Allow a few minutes to clean up and repack. Walk south towards Temple Street when you finish."
+                    }
+                  ]
+                }
               },
               {
                 time: "8:20 PM – 9:15 PM",
@@ -4672,7 +4863,24 @@ function getStorage(key, fallback) {
                 titleTc: "廟街興記菜館・煲仔飯",
                 icon: "utensils",
                 notes: "Walk to Hing Kee at 15 Temple Street, Yau Ma Tei. Aim to arrive around 8:20 PM. OpenRice lists dinner until 11:00 PM, and last orders may be earlier.",
-                navigateTo: "興記菜館 廟街15號"
+                navigateTo: "興記菜館 廟街15號",
+                guide: {
+                  intro: "Order claypot rice at the Temple Street branch of Hing Kee.",
+                  steps: [
+                    {
+                      label: "Find the right storefront",
+                      detail: "Head to 興記菜館 at 15 Temple Street, near Yau Ma Tei Station Exit C. Aim for 8:20 PM."
+                    },
+                    {
+                      label: "Order promptly",
+                      detail: "Try chicken with Chinese sausage (臘腸滑雞煲仔飯) or pork rib claypot rice. Order a side to share if you want one, and ask about the rice wait if there’s a queue."
+                    },
+                    {
+                      label: "At the table",
+                      detail: "Add the house soy sauce to taste, then let the rice sit briefly before scraping the crispy layer from the bottom. OpenRice lists service to 11 PM. Confirm last orders if delayed."
+                    }
+                  ]
+                }
               },
               {
                 time: "9:20 PM – 9:50 PM",
@@ -4680,7 +4888,24 @@ function getStorage(key, fallback) {
                 titleTc: "佐敦佳佳甜品",
                 icon: "ice-cream-cone",
                 notes: "Walk down to 113–115 Parkes Street. Allow for a queue, then continue south to Silvercord if there is time.",
-                navigateTo: "佳佳甜品 佐敦白加士街113-115號"
+                navigateTo: "佳佳甜品 佐敦白加士街113-115號",
+                guide: {
+                  intro: "Finish with Cantonese sweet soup in Jordan.",
+                  steps: [
+                    {
+                      label: "Walk to Parkes Street",
+                      detail: "Go to Kai Kai (佳佳甜品) at 113–115 Parkes Street, Jordan. Queue outside if staff direct you there."
+                    },
+                    {
+                      label: "Pick a dessert",
+                      detail: "Try black sesame soup (芝麻糊), almond soup (杏仁茶), or ginger soup with glutinous rice balls (薑汁湯圓)."
+                    },
+                    {
+                      label: "Decide on the arcade",
+                      detail: "Allow about 30 minutes for queue and dessert. If the queue is long, keep dessert and drop the optional arcade. MICHELIN lists Kai Kai until 1 AM."
+                    }
+                  ]
+                }
               },
               {
                 time: "10:10 PM – 11:00 PM",
@@ -4688,7 +4913,24 @@ function getStorage(key, fallback) {
                 titleTc: "新港中心遊戲機中心（可選）",
                 icon: "gamepad-2",
                 notes: "Basement B03, 30 Canton Road. Go if the arcade and basement access are open. Check on the day; late access is unconfirmed.",
-                navigateTo: "新港中心 B03 新港機城"
+                navigateTo: "新港中心 B03 新港機城",
+                guide: {
+                  intro: "An optional stop for a few arcade games before heading back to the hotel.",
+                  steps: [
+                    {
+                      label: "Find the basement",
+                      detail: "Walk south to Silvercord at 30 Canton Road. Look for basement shop B03, 新港機城."
+                    },
+                    {
+                      label: "Check access before committing",
+                      detail: "If the basement or arcade is closed, head to the hotel. Published listings confirm the location, but late access is unverified."
+                    },
+                    {
+                      label: "Play a few rounds",
+                      detail: "Look for the racing cabinets, including Wangan Midnight. Check the payment instructions before adding credit, and leave around 11:00 PM."
+                    }
+                  ]
+                }
               },
               {
                 time: "11:10 PM",
@@ -4696,7 +4938,24 @@ function getStorage(key, fallback) {
                 titleTc: "步行返回新月賓館",
                 icon: "building-2",
                 notes: "Allow 5–10 minutes on foot from Silvercord to 87 Nathan Road.",
-                navigateTo: "香港九龍尖沙咀彌敦道87號華源大廈C座8字樓C1室"
+                navigateTo: "香港九龍尖沙咀彌敦道87號華源大廈C座8字樓C1室",
+                guide: {
+                  intro: "Return to Sasa Inn from the Canton Road side of Tsim Sha Tsui.",
+                  steps: [
+                    {
+                      label: "Walk east to Nathan Road",
+                      detail: "From Silvercord on Canton Road, head east toward Nathan Road and find No. 87. Allow about 5–10 minutes."
+                    },
+                    {
+                      label: "Use the hotel entrance",
+                      detail: "Look for Tsim Sha Tsui Mansion, Block C. Go to 8/F, Room C1."
+                    },
+                    {
+                      label: "Set up for tomorrow",
+                      detail: "Charge phones, refill water and lay out your hike gear for the early Lantau start."
+                    }
+                  ]
+                }
               }
             ],
             backups: {},
@@ -4715,7 +4974,7 @@ function getStorage(key, fallback) {
             title: 'Lantau Peak → Big Buddha → Tai O → Central WinterFest → Observation Wheel → TST',
             titleTc: '鳳凰山・天壇大佛・大澳・中環冬日奇幻・摩天輪・尖沙咀',
             hotelRef: 'hk',
-            transitSummary: 'MTR Tung Chung → taxi Pak Kung Au → hike → Bus 21 (1:20 PM) → Bus 11 (3:45 PM) → MTR Central → Star Ferry',
+            transitSummary: 'MTR Tung Chung → taxi Pak Kung Au → hike → Bus 21 (1:20 PM) → Bus 11 (3:30 PM) → MTR Central → Star Ferry',
             weatherExpected: '~66°F • Mountain & coastal breeze',
             rainBackupAvailable: true,
             easyPlan: 'Legs done after the summit? Short Big Buddha, shorter Tai O loop.',
@@ -4788,7 +5047,7 @@ function getStorage(key, fallback) {
                   steps: [
                     {
                       label: 'Weather veto',
-                      detail: 'Check rain, cloud, wind. Fails? Ngong Ping 360 from Tung Chung (buy on day).'
+                      detail: 'Check trail status, wind and visibility. If conditions are poor or you are tired after Lion Rock, go straight from Tung Chung to Ngong Ping by bus 23 or cable car if operating.'
                     },
                     {
                       label: 'Up',
@@ -4803,7 +5062,7 @@ function getStorage(key, fallback) {
                       detail: 'Far side to Ngong Ping and the Big Buddha by ~11:00 AM.'
                     }
                   ],
-                  recheck: 'Morning of: rain, cloud, wind. Fails → Ngong Ping 360 instead.'
+                  recheck: 'Morning of: check weather and legs before departing Tung Chung. Take bus 23 or the operating cable car if you skip the hike.'
                 },
                 exitTo: '香港大嶼山昂坪寶蓮禪寺'
               },
@@ -4881,7 +5140,7 @@ function getStorage(key, fallback) {
                 }
               },
               {
-                time: '1:40 PM – 3:35 PM',
+                time: '1:40 PM – 3:20 PM',
                 title: 'Tai O — Stilt Houses, Waterfront, Food, Short Sampan',
                 titleTc: '大澳・棚屋・海濱・小吃・小艇',
                 icon: 'ship',
@@ -4904,17 +5163,17 @@ function getStorage(key, fallback) {
                     },
                     {
                       label: 'Leave by',
-                      detail: 'Bus 11 stop, Tai O Road, by 3:35 PM.'
+                      detail: 'Be at Tai O Bus Terminus by 3:20 PM for the 3:30 PM service.'
                     }
                   ]
                 }
               },
               {
-                time: '3:45 PM – 4:37 PM',
-                title: 'Bus 11: Tai O → Tung Chung (3:45 PM)',
-                titleTc: '新大嶼山巴士11號：大澳 → 東涌（15:45）',
+                time: '3:30 PM – ~4:22 PM',
+                title: 'Bus 11: Tai O → Tung Chung (3:30 PM)',
+                titleTc: '新大嶼山巴士11號：大澳 → 東涌（15:30）',
                 icon: 'bus',
-                notes: 'NLB 11 from Tai O: 3:30, 3:45, 4:00, 4:10, 4:25 PM (Mon–Sat); ~52 min to Tung Chung; weekday HK$14.0.',
+                notes: 'Aim for the 3:30 PM NLB 11. Allow about 52 minutes to Tung Chung. If you miss it, read the route notes for marked departures or take the 4:10 PM service.',
                 navigateTo: 'Tai O Bus Terminus, Lantau Island, Hong Kong',
                 addressTc: '大澳巴士總站',
                 guide: {
@@ -4925,13 +5184,13 @@ function getStorage(key, fallback) {
                     },
                     {
                       label: 'If missed',
-                      detail: 'Every 10–15 min (4:00, 4:10 PM next) – don\'t run.'
+                      detail: 'Check live departures and route notes. The 4:10 PM bus is the next unmarked option in the published timetable.'
                     }
                   ]
                 }
               },
               {
-                time: '~4:45 PM – 5:30 PM',
+                time: '~4:35 PM – 5:25 PM',
                 title: 'MTR Tung Chung → Central',
                 titleTc: '港鐵東涌 → 中環',
                 icon: 'train',
@@ -5149,7 +5408,7 @@ function getStorage(key, fallback) {
             transitSummary: 'MTR Causeway Bay → Ding Ding tram west to Wan Chai → Star Ferry Wan Chai → TST',
             weatherExpected: '~68°F • Mild evening conditions',
             rainBackupAvailable: true,
-            easyPlan: 'Shorten the Brands Expo and street tram to leave more time for the H2K bus and The Peak.',
+            easyPlan: 'If the expo or Wan Chai runs long, skip the optional TST shopping loop and go straight to Central Pier 6 for the booked H2K and Peak night bundle.',
             rainPlan: 'If weather disrupts the bus or Peak views, check the voucher and operators for service updates. Arcade and dessert in TST are the indoor fallback.',
             leaveByTime: '9:45 AM for 10:00 brunch',
             timeline: [
@@ -5323,7 +5582,7 @@ function getStorage(key, fallback) {
                 title: 'Star Ferry: Wan Chai → TST',
                 titleTc: '天星小輪：灣仔 → 尖沙咀',
                 icon: 'ship',
-                notes: 'Saturday daytime ferries every ~12 min until 4:48 PM.',
+                notes: 'Optional cross-harbour leg. Saturday daytime ferries typically run every 12 minutes in this window. If behind, go directly from Wan Chai to Central by MTR.',
                 noMap: true,
                 guide: {
                   steps: [
@@ -5411,11 +5670,11 @@ function getStorage(key, fallback) {
                   steps: [
                     {
                       label: 'Bus voucher',
-                      detail: 'Aim to reach Citybus at Central Pier 6 by 6:15 PM. Present the three Klook redemption QRs at the counter before boarding the 6:30 PM H2K. Have the HK City Sightseeing app and mobile data ready.'
+                      detail: 'Aim to reach Citybus at Central Pier 6 by 6:15 PM, with both Klook vouchers already open. Present the three Klook redemption QRs at the counter before boarding the 6:30 PM H2K. Have the HK City Sightseeing app and mobile data ready. If seating or boarding differs from the voucher, follow Citybus staff instructions.'
                     },
                     {
                       label: 'Transfer to the Peak Tram',
-                      detail: 'Get off at St. John’s Cathedral / Garden Road Peak Tram Terminus if served. Otherwise finish the loop in Central and head to 33 Garden Road.'
+                      detail: 'At boarding, ask the driver for the Garden Road Peak Tram stop on the return leg. Alight there if served. Otherwise use the Central terminus and walk or take a short taxi to 33 Garden Road.'
                     },
                     {
                       label: 'Peak night ticket',
@@ -5429,36 +5688,27 @@ function getStorage(key, fallback) {
                 }
               },
               {
-                time: '9:45 PM – 10:30 PM',
-                title: 'Final Dinner — Hing Kee Claypot Rice',
-                titleTc: '興記菜館・煲仔飯',
+                time: '~10:00 PM onward',
+                title: 'Dinner Near Sasa Inn — Flexible',
+                titleTc: '尖沙咀晚餐・按情況安排',
                 icon: 'utensils',
-                notes: 'Hing Kee (興記菜館), 15 Temple Street, Yau Ma Tei; 1:30–3:30 PM, 5:30 PM – midnight; cash or Octopus. Expect a wait; Head back to Yau Ma Tei after the Peak.',
+                notes: 'After the downhill tram, allow time to cross the harbour. Eat near the hotel in Tsim Sha Tsui. If you are hungry earlier, grab a quick bite at the Peak or in Central before crossing.',
+                noMap: true,
                 guide: {
                   steps: [
                     {
-                      label: 'Order',
-                      detail: 'Each: chicken + Chinese sausage (滑雞臘腸), pork ribs (排骨) or beef with egg (窩蛋牛肉); greens.'
+                      label: 'Cross the harbour',
+                      detail: 'From Central take the MTR Tsuen Wan Line to Tsim Sha Tsui. The Star Ferry also works if you are already at the piers and service is still running.'
                     },
                     {
-                      label: 'Eat',
-                      detail: 'Soy sauce over, wait a minute, scrape the crust (飯焦).'
-                    },
-                    {
-                      label: 'Backup',
-                      detail: 'Long wait: Shing Kee Congee Noodle (盛記粥麵, 11 Parkes Street, Jordan): congee, noodles, brisket.'
-                    },
-                    {
-                      label: 'Leave by',
-                      detail: 'If dinner runs late, choose one final stop before returning to the hotel.'
+                      label: 'Pick one extra',
+                      detail: 'If you get back before 11:00 PM, either see the nearby harbourfront lights or go for dessert. If late, eat close to Sasa Inn and pack for tomorrow.'
                     }
                   ]
-                },
-                navigateTo: '興記菜館 廟街15號',
-                addressTc: '香港油麻地廟街15號 興記菜館'
+                }
               },
               {
-                time: '10:40 PM – 11:00 PM',
+                time: '~10:40 PM · optional',
                 title: 'Winter Wonderland in Tsim Sha Tsui',
                 titleTc: '尖沙咀冬日奇幻',
                 icon: 'sparkles',
@@ -5567,7 +5817,7 @@ function getStorage(key, fallback) {
                 }
               ]
             },
-            foodRecommendation: 'Yat Tung Heen 逸東軒 dim sum brunch → expo snacks → Hing Kee claypot rice 興記煲仔飯 → Kai Kai Dessert 佳佳甜品',
+            foodRecommendation: 'Yat Tung Heen 逸東軒 dim sum brunch → expo snacks → quick dinner near Sasa Inn → optional Kai Kai Dessert 佳佳甜品',
             proteinHeadline: '25 g whey · food ~125 g',
             proteinPlan: '25 g before leaving; dim sum (char siu, siu mai, ribs) covers 40 g+; meat-forward final dinner.',
             insiderTip: 'Yat Tung Heen ~US$30–40 per person, expo ~US$1, Klook night bundle US$97.44 paid for three.'
@@ -5617,7 +5867,7 @@ function getStorage(key, fallback) {
                 title: 'Kowloon Station Bag Drop',
                 titleTc: '九龍站 市區預辦登機・寄行李',
                 icon: 'luggage',
-                notes: 'Check in online, then drop bags. Cathay desk 6:00 AM – 3:00 PM, 24 hours to 90 min before departure.',
+                notes: 'If eligible, check in online and drop bags here. MTR lists Cathay 6:00 AM–3:00 PM with a 90-minute pre-flight cutoff. If bag drop fails, take Airport Express straight to HKG and skip Sham Shui Po.',
                 navigateTo: '港鐵九龍站 市區預辦登機大堂',
                 addressTc: '港鐵九龍站 市區預辦登機大堂',
                 guide: {
@@ -5625,7 +5875,7 @@ function getStorage(key, fallback) {
                   steps: [
                     {
                       label: 'Online check-in',
-                      detail: 'All three on Cathay app/site; opens ~4:35 PM Dec 12. Readable e-passport needed.'
+                      detail: 'Use the Cathay app for all three. For U.S.-bound flights, boarding passes can be issued from 4:35 PM Dec 12. Bring readable e-passports and verify that your fare and bags qualify for in-town service.'
                     },
                     {
                       label: 'Fare',
@@ -5640,7 +5890,7 @@ function getStorage(key, fallback) {
                       detail: 'Kiosk prints tags; bag drop: face scan, keep claim tag. 145 × 100 × 85 cm max.'
                     }
                   ],
-                  recheck: 'Check bags in at Kowloon Station before 3:00 PM. Max 32 kg.'
+                  recheck: 'Check eligibility for CX840 in Cathay before checkout and bring all passports. If the kiosk or bag size prevents drop-off, go straight to the airport.'
                 }
               },
               {
@@ -5722,7 +5972,7 @@ function getStorage(key, fallback) {
                 title: 'Airport Express → HKG',
                 titleTc: '機場快綫：九龍站 → 機場',
                 icon: 'train',
-                notes: '~22 min, every ~10 min; arrive ~1:15 PM, bags checked. Fare taken at Kowloon; HK$210 group ticket doesn\'t apply.',
+                notes: 'Allow about 22 minutes on the train plus the wait. Aim for HKG around 1:15 PM. If bags are still with you, go earlier. Use the same fare medium if you checked in at Kowloon.',
                 navigateTo: 'Kowloon MTR Station, West Kowloon',
                 guide: {
                   steps: [
@@ -5811,11 +6061,11 @@ function getStorage(key, fallback) {
         },
 
         get bookedCount() {
-          return this.bookings.filter(b => this.bookedIds.includes(b.id)).length;
+          return this.bookings.filter(item => this.getBookingState(item) === 'done').length;
         },
 
         get adminPrepDoneCount() {
-          return this.adminPrepList.filter(t => this.adminPrepDoneIds.includes(t.id)).length;
+          return this.adminPrepList.filter(task => this.isAdminPrepDone(task)).length;
         },
 
         get bookingProgressPercent() {
@@ -5846,8 +6096,8 @@ function getStorage(key, fallback) {
         // so it stays right while the list's display order is held.
         get rankedBookings() {
           return [...this.bookings].sort((a, b) => {
-            const aDone = this.bookedIds.includes(a.id);
-            const bDone = this.bookedIds.includes(b.id);
+            const aDone = this.getBookingState(a) === 'done';
+            const bDone = this.getBookingState(b) === 'done';
             if (aDone !== bDone) return aDone ? 1 : -1;
             const aKey = this.getBookingSortKey(a);
             const bKey = this.getBookingSortKey(b);
@@ -5865,6 +6115,8 @@ function getStorage(key, fallback) {
         },
 
         get nextPlanAction() {
+          const priority = this.adminPrepList.find(task => task.priority && !this.isAdminPrepDone(task));
+          if (priority) return { kind: 'prep', title: priority.title, meta: this.getPrepCategory(priority) };
           const booking = this.nextBookingAction;
           if (booking) {
             return {
@@ -5873,7 +6125,7 @@ function getStorage(key, fallback) {
               meta: `${this.getBookingReleaseLabel(booking.openDate, booking)} · ${booking.eventDate}`
             };
           }
-          const prep = this.adminPrepList.find(task => !this.adminPrepDoneIds.includes(task.id));
+          const prep = this.adminPrepList.find(task => !this.isAdminPrepDone(task));
           if (prep) return { kind: 'prep', title: prep.title, meta: this.getPrepCategory(prep) };
           return null;
         },
@@ -6673,7 +6925,7 @@ function getStorage(key, fallback) {
           check(/Christmas/.test(dayText('day-06')) && /Qingshan/.test(dayText('day-03')) && /Chrysanthemum/.test(dayText('day-04')) && /International Jockeys/.test(dayText('day-12')) && /Paint Bomber/.test(dayText('day-13')) && /Brands/.test(dayText('day-15')), 'A dated event dropped out of the plan.');
           check(!this.days.some(day => day.timeline.some(item => /Lotus Pond|Chikan|Chihkan|Hayashi|Anping|Gym Pod|Chopstick|Alishan|Ngong Ping 360|Xiaoyoukeng/i.test(item.title))), 'A cut item is back as a timeline stop.');
           check(this.days.every(day => day.timeline.every(item => item.startAt || Number.isFinite(this.parseTimelineStartMinutes(item.time)))), 'A timeline item has no readable start time, so the live plan cannot place it.');
-          check(this.bookings.some(item => item.id === 'b-23'), 'Taiwan repeat-visitor draw eligibility check is missing.');
+          check(this.adminPrepList.some(item => item.id === 'ap-17' && this.isAdminPrepDone(item)), 'Taiwan repeat-visitor draw deadline check is missing.');
           check(!document.querySelector('details, summary'), 'Accordions are not allowed.');
           check(document.documentElement.dataset.appearance === 'dark' && this.appearance === 'dark', 'The app is dark only, but it resolved to another appearance.');
           check([...Object.values(this.destinationPhotos), ...Object.values(this.dayPhotos)].every(p => p.src && p.credit?.author && p.credit?.license && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(p.credit.page)), 'A destination photo is missing its author, license or source page.');
@@ -6697,7 +6949,7 @@ function getStorage(key, fallback) {
           check(this.days.every(day => day.id === 'day-01' || (this.sunForDay(day) && this.sunForDay(day).riseMin > 6 * 60 && this.sunForDay(day).riseMin < 7 * 60 + 10 && this.sunForDay(day).setMin > 16 * 60 + 55 && this.sunForDay(day).setMin < 17 * 60 + 50)), 'A day is missing a plausible sunrise/sunset.');
           check(!this.sunForDay(this.days[0]) && this.sunForDay(this.days.find(d => d.id === 'day-04'))?.setPlace === 'Tamsui', 'Sun places are wrong (flight day, or the Tamsui sunset).');
           check(this.sunForDay(this.days.find(d => d.id === 'day-12'))?.rise === '6:51 AM' && this.sunForDay(this.days.find(d => d.id === 'day-12'))?.set === '5:40 PM', 'Hong Kong Dec 9 sun times drifted from the Observatory table (6:51 / 17:40).');
-          check(this.bookingsForDay(this.days.find(d => d.id === 'day-07')).some(b => b.id === 'b-02') && !this.bookingsForDay(this.days.find(d => d.id === 'day-02')).some(b => b.id === 'b-23'), 'Bookings are not matched to their day.');
+          check(this.bookingsForDay(this.days.find(d => d.id === 'day-07')).some(b => b.id === 'b-02') && !this.bookingsForDay(this.days.find(d => d.id === 'day-03')).some(b => b.id === 'b-31'), 'Bookings are not matched to their day.');
           check(/Airline Inn/.test(this.tomorrowPreview(this.days.find(d => d.id === 'day-06'))?.text || '') && this.tomorrowPreview(this.days[this.days.length - 1]) === null, 'Tomorrow preview is missing the hotel move, or runs past the last day.');
           check(this.mapUrlFor('google', '台北 101') === 'https://www.google.com/maps/dir/?api=1&destination=%E5%8F%B0%E5%8C%97%20101' && this.mapUrlFor('apple', 'A&B') === 'https://maps.apple.com/?daddr=A%26B', 'Directions links are malformed.');
           check(this.sanitizeCustomBookings([{ id: 'custom-a', title: 'X', eventDate: 'Thu, Dec 03' }, { id: 'b-02', title: 'spoof' }, { id: 'custom-b', title: '' }, 'junk', { id: 'custom-a', title: 'dup' }]).length === 1 && this.sanitizeCustomPrep([{ id: 'custom-prep-a', title: 'Y' }, { id: 'ap-1', title: 'spoof' }]).length === 1, 'Your own bookings/tasks are not sanitised.');
@@ -7409,6 +7661,7 @@ function getStorage(key, fallback) {
         },
 
         getPrepCategory(task) {
+          if (task?.category) return task.category;
           const value = `${task?.title || ''} ${task?.note || ''}`.toLowerCase();
           if (/arrival card|twac|passport|immigration/.test(value)) return 'Entry';
           if (/esim|mobile|number|app|openpoint|fam|ride-hailing/.test(value)) return 'Connectivity';
@@ -7508,7 +7761,7 @@ function getStorage(key, fallback) {
         },
 
         toggleBooked(bookingId) {
-          if (!this.bookings.some(item => item.id === bookingId)) return;
+          if (!this.bookings.some(item => item.id === bookingId && !item.confirmed)) return;
           if (this.bookedIds.includes(bookingId)) {
             if (this.bookingRefs[bookingId]) {
               if (!window.confirm('Mark as not booked and remove its booking code?')) return;
@@ -7526,8 +7779,13 @@ function getStorage(key, fallback) {
           this.updateAppBadge();
         },
 
+        isAdminPrepDone(task) {
+          return Boolean(task.confirmed || this.adminPrepDoneIds.includes(task.id));
+        },
+
         toggleAdminPrep(taskId) {
-          if (!this.adminPrepList.some(item => item.id === taskId)) return;
+          const task = this.adminPrepList.find(item => item.id === taskId);
+          if (!task || task.confirmed) return;
           if (this.adminPrepDoneIds.includes(taskId)) {
             this.adminPrepDoneIds = this.adminPrepDoneIds.filter(id => id !== taskId);
           } else {

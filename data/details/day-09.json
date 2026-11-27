@@ -1,6 +1,6 @@
 {
   "day": "day-09",
-  "checked": "2026-11-11",
+  "checked": "2026-11-27",
   "items": [
     {
       "index": 0,
@@ -135,7 +135,7 @@
     {
       "index": 7,
       "title": "Driver Back to Kaohsiung (or Stay in Qishan)",
-      "getThere": "Have the driver drop you by Kaohsiung Arena; if you come by MRT instead, Red Line to 巨蛋 (R14) Exit 1.",
+      "getThere": "Tripool’s booked drop is Ruifeng Night Market, at Yucheng Road and Nanping Road. The closest MRT is Kaohsiung Arena (R14), Exit 1.",
       "tips": [
         "Ruifeng opens at 17:00 — arriving 17:15–18:00 is right as stalls start up."
       ],
@@ -148,7 +148,8 @@
           "label": "KRTC – Kaohsiung Arena station",
           "url": "https://www.krtc.com.tw/Guide/station_info?id=bd5435a1ddc7441eb7d2e957ea074eb4"
         }
-      ]
+      ],
+      "watch": "The charter covers 12 hours and 350 km. Ask your driver if you want to revise the drop-off or stay in Qishan, and arrange transport if your day ends there."
     },
     {
       "index": 8,

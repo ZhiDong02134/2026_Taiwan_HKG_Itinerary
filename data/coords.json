@@ -257,9 +257,9 @@
       },
       "7": {
         "title": "Private Driver Back to Taipei",
-        "lat": 25.04381,
-        "lng": 121.51311,
-        "source": "nominatim: Via Hotel Station 丰居旅店北車館, 60, 重慶南路一段, 光復里"
+        "lat": 25.03898,
+        "lng": 121.55241,
+        "source": "nominatim: 仁愛路四段345巷4弄, 建倫里, 大安區, 車罾"
       },
       "8": {
         "lat": 25.03827,
@@ -487,9 +487,9 @@
       },
       "7": {
         "title": "Driver Back to Kaohsiung (or Stay in Qishan)",
-        "lat": 22.63753,
-        "lng": 120.30127,
-        "source": "nominatim: 頭等艙高雄駅前館, 33, 建國三路, 港西里"
+        "lat": 22.66625,
+        "lng": 120.29937,
+        "source": "nominatim: 瑞豐夜市, 南屏路, 華夏新村, 新下里"
       },
       "8": {
         "title": "Ruifeng Night Market — Backup Dinner & Games",
@@ -778,7 +778,7 @@
         "source": "nominatim: 66, 吉慶街 Kat Hing Street, 大澳市中心 Tai O Town Centre, 大嶼山 Lantau"
       },
       "7": {
-        "title": "Bus 11: Tai O → Tung Chung (3:45 PM)",
+        "title": "Bus 11: Tai O → Tung Chung (3:30 PM)",
         "lat": 22.25255,
         "lng": 113.86277,
         "source": "nominatim: 大澳巴士總站 Tai O Bus Terminus, 大澳道 Tai O Road, 大澳市中心 Tai O Town Centre, 大嶼山 Lantau"
@@ -844,12 +844,6 @@
         "lat": 22.28532,
         "lng": 114.16177,
         "source": "approx. (manual): Central Star Ferry Pier area near Hong Kong Observation Wheel"
-      },
-      "10": {
-        "lat": 22.3044,
-        "lng": 114.1704,
-        "source": "approx. (manual): 15 Temple Street, Yau Ma Tei",
-        "title": "Final Dinner — Hing Kee Claypot Rice"
       },
       "11": {
         "title": "Winter Wonderland in Tsim Sha Tsui",

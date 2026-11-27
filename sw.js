@@ -1,18 +1,18 @@
 /* Offline-first application shell for Taiwan + Hong Kong 2026. */
 const CACHE_PREFIX = 'twhk-field-';
 const LEGACY_CACHE_PREFIXES = ['twhk-2026-'];
-const CACHE = `${CACHE_PREFIX}b3a8a7867faa6f87`;
+const CACHE = `${CACHE_PREFIX}1d484768de6c8d62`;
 const SHELL_KEY = new URL('./index.html', self.location).href;
 const PRECACHE = [
   "./index.html",
   "./manifest.webmanifest",
   "./assets/app.css?v=34bc195d48",
-  "./assets/details.js?v=3f1504f0ae",
-  "./assets/app.js?v=2b385fc772",
+  "./assets/details.js?v=6bc5f0c7cb",
+  "./assets/app.js?v=58625a4246",
   "./assets/runtime.js?v=63cb038a07",
   "./assets/vendor/lucide.js?v=792f20a6e0",
   "./assets/vendor/alpine.js?v=abe5b75652",
-  "./assets/features.js?v=5fe51e3ab4",
+  "./assets/features.js?v=90a2ef2335",
   "./assets/ux.js?v=517ee75731",
   "./assets/vendor/leaflet/leaflet.js",
   "./assets/vendor/leaflet/leaflet.css",
@@ -74,9 +74,10 @@ const timeout = ms => new Promise(resolve => setTimeout(() => resolve(null), ms)
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.add(reloadRequest('./index.html'));
+    const required = PRECACHE.filter(url => url === './index.html' || url === './manifest.webmanifest' || url.includes('?v='));
+    await cache.addAll(required.map(reloadRequest));
     await Promise.all(
-      PRECACHE.filter(url => url !== './index.html')
+      PRECACHE.filter(url => !required.includes(url))
         .map(url => cache.add(reloadRequest(url)).catch(() => null))
     );
     // Take over as soon as the new build is fully cached. Asset URLs are content-hashed, so
@@ -122,10 +123,9 @@ async function networkFirstNavigation(event) {
   const networkTask = (async () => {
     try {
       const response = await event.preloadResponse || await fetch(event.request);
-      if (response?.ok) {
-        try { await cache.put(key, response.clone()); } catch {}
-        return response;
-      }
+      // A new HTML response may reference a newer build. Keep the installed shell
+      // paired with its cached scripts until that build completes installation.
+      if (response?.ok) return response;
     } catch {}
     return null;
   })();

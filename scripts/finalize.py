@@ -98,7 +98,7 @@ missing = [name for name in precache_paths if not (ROOT / name).is_file()]
 if missing:
     raise SystemExit(f'Missing precache assets: {missing}')
 
-hasher = hashlib.sha256()
+hasher = hashlib.sha256(Path(__file__).read_bytes())
 for name in sorted(precache_paths):
     hasher.update(name.encode('utf-8'))
     hasher.update(b'\0')
@@ -125,9 +125,10 @@ const timeout = ms => new Promise(resolve => setTimeout(() => resolve(null), ms)
 self.addEventListener('install', event => {{
   event.waitUntil((async () => {{
     const cache = await caches.open(CACHE);
-    await cache.add(reloadRequest('./index.html'));
+    const required = PRECACHE.filter(url => url === './index.html' || url === './manifest.webmanifest' || url.includes('?v='));
+    await cache.addAll(required.map(reloadRequest));
     await Promise.all(
-      PRECACHE.filter(url => url !== './index.html')
+      PRECACHE.filter(url => !required.includes(url))
         .map(url => cache.add(reloadRequest(url)).catch(() => null))
     );
     // Take over as soon as the new build is fully cached. Asset URLs are content-hashed, so
@@ -173,10 +174,9 @@ async function networkFirstNavigation(event) {{
   const networkTask = (async () => {{
     try {{
       const response = await event.preloadResponse || await fetch(event.request);
-      if (response?.ok) {{
-        try {{ await cache.put(key, response.clone()); }} catch {{}}
-        return response;
-      }}
+      // A new HTML response may reference a newer build. Keep the installed shell
+      // paired with its cached scripts until that build completes installation.
+      if (response?.ok) return response;
     }} catch {{}}
     return null;
   }})();

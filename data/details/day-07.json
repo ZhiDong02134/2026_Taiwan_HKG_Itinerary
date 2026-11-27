@@ -1,6 +1,6 @@
 {
   "day": "day-07",
-  "checked": "2026-11-11",
+  "checked": "2026-11-27",
   "items": [
     {
       "index": 0,
@@ -8,45 +8,35 @@
       "hours": "THSR Taipei Station: operation 06:00–24:00; ticketing 06:00 until last train departure",
       "getThere": "THSR Taipei Station is at No.3 Beiping W. Rd. (Zhongzheng). It links by B1/B3 corridors to the TRA Taipei Station gate areas; follow THSR signs down to the THSR concourse and gates.",
       "highlights": [
-        "Pick up or check the reserved ticket before 8:45; trains in this window leave at 08:31, 08:46 and 09:01 (Dec 4 timetable).",
-        "Carry-on limit per piece: ≤150 cm long and ≤220 cm length+width+height; 40 kg total per passenger."
+        "Collect both directions at a staffed THSR counter in Taipei Main before Dec 4. Bring the outbound and return references, all three original passports and short-term entry documents.",
+        "Confirm both outbound reservations have the same departure before tickets are printed. Ask if seats can be moved together."
       ],
       "tips": [
         "Large suitcases go in the luggage area at the car ends; small bags on the rack above window seats.",
         "No hot/cold drinking water is provided on board — buy water before the gates."
       ],
-      "watch": "Reserved tickets are valid only for the date and train number printed; miss it and you lose the seat.",
+      "watch": "The app’s morning times are estimates. Leave the hotel about 45 minutes before the printed departure, earlier if you still need to pick up the tickets.",
       "sources": [
         {
-          "label": "THSR Taipei Station info",
-          "url": "https://en.thsrc.com.tw/ArticleContent/53156954-1528-461f-af8b-54c517a435a4"
-        },
-        {
-          "label": "THSR Passenger Guide (baggage limits)",
-          "url": "https://en.thsrc.com.tw/ArticleContent/0ab9938f-60c9-4ca0-b91d-7d9b90ea155a"
-        },
-        {
-          "label": "THSR services overview (water, lockers)",
-          "url": "https://www.thsrc.com.tw/ArticleContent/9915abee-dc70-4ba3-9f6d-c425873c3475"
+          "label": "THSR · tourist one-way ticket pickup requirements",
+          "url": "https://pass.thsrc.com.tw/oatsb2c/home.do?actionMode=QA&localeString=en_US"
         }
       ]
     },
     {
       "index": 1,
       "title": "THSR: Taipei → Zuoying",
-      "hours": "Fri Dec 4 southbound Taipei→Zuoying: 0207 08:31→10:10 · 0615 08:46→10:45 · 1307 09:01→11:00 · 0813 09:11→11:25 · 0619 09:21→11:20 · 0117 09:31→11:05",
+      "hours": "Confirmed for three travelers across two reservations. Use each printed THSR ticket to verify the train and both times.",
       "cost": "Standard reserved NT$1,490 · Non-reserved NT$1,445 · Business NT$2,440 (adult, one way)",
-      "getThere": "Non-reserved cars are 10–12 on most of these trains (9–12 on 0615). Car 6 is the Business Car. 0117 (09:31) is the fastest at 1h34 and still arrives 11:05.",
+      "getThere": "Follow the platform signs on the Taipei THSR concourse. Use the printed paper ticket at the gates and board your assigned car.",
       "highlights": [
-        "0615 (08:46→10:45) or 1307 (09:01→11:00) match the plan; 0207 (08:31→10:10) buys an extra 50 min in Zuoying.",
-        "Every car has at least one large-luggage area by the doors.",
-        "Toilets in cars 1/3/5/7/9/11; cold-drink vending in cars 1, 5 and 11."
+        "Compare the two outbound train numbers and departure times. If seats remain split, agree to meet at the Zuoying concourse.",
+        "Every car has a large-luggage area by the doors."
       ],
       "tips": [
-        "Standard-car seats swivel 180° so a group can face each other.",
-        "Early-bird discount was showing on train 0813 at time of check; discounts are capped and change — check the booking system."
+        "If you arrive later than planned, store bags, eat, and shorten bouldering or skip karting. Keep hotel check-in flexible."
       ],
-      "watch": "Non-reserved tickets are valid for the date but do not guarantee a seat. Do not eat strong-smelling food on board.",
+      "watch": "Treat the printed tickets as authoritative. Call THSR or ask the counter about options if the party is split across trains.",
       "sources": [
         {
           "label": "THSR timetable & fare search (Dec 4 query)",
@@ -75,7 +65,7 @@
         "Use the station floor map (1F/2F) on the THSR Zuoying page to find the locker bank before you arrive.",
         "Global Mall 2F food hall: some counters from 07:30, restaurants from 11:00 — handy for a snack while sorting bags."
       ],
-      "watch": "Locker prices and sizes are not published on the THSR site; large suitcases may not fit small lockers — have a fallback (hotel can't take bags until it is open to you).",
+      "watch": "Locker sizes and prices vary. Ask at Baggage Storage for large cases and confirm whether Airline Inn can take bags before check-in if station storage is full.",
       "sources": [
         {
           "label": "THSR Zuoying Station info",

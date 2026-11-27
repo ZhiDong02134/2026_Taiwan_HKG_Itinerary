@@ -1,6 +1,6 @@
 {
   "day": "day-05",
-  "checked": "2026-11-11",
+  "checked": "2026-11-27",
   "items": [
     {
       "index": 0,
@@ -99,7 +99,7 @@
     {
       "index": 4,
       "title": "Teapot Mountain / Jinguashi Mining Landscape",
-      "hours": "Open 24 hours.",
+      "hours": "Check posted access before starting.",
       "cost": "Free.",
       "getThere": "Trailhead reachable from either the Gold Museum or Quanji Temple (勸濟堂); the official listing gives the route as about 1.16 km. Hiker reports: ~10 min from Quanji Temple to the trailhead, then stone steps to a mid-slope viewpoint and the 'teapot mouth'.",
       "highlights": [
@@ -112,8 +112,12 @@
         "Hiker reports put the ascent at 40–60 min and descent 30–40 min, which fits the 2-hour block with summit time.",
         "There is no water or food on the trail; carry at least 500 ml each."
       ],
-      "watch": "The teapot-mouth scramble needs hands and feet; skip it if rock is wet. Steps get slippery in rain, and winter brings northeast-monsoon wind and fog — turn back at the lower viewpoint if visibility goes.",
+      "watch": "The district’s repair notice ran through Nov 15, 2026. Ask the driver or check posted notices before starting. If closed, wet or windy, continue with the Jinguashi Gold Museum and Quanji Temple area.",
       "sources": [
+        {
+          "label": "Ruifang District Office · trail repair notice",
+          "url": "https://www.ruifang.ntpc.gov.tw/home.jsp?act=be4f48068b2b0031&dataserno=b2c0a4cabbd15c820c3d8055249733c9&id=20207a12125b0458"
+        },
         {
           "label": "New Taipei City Travel — Teapot Mountain Trail",
           "url": "https://newtaipei.travel/zh-tw/attractions/detail/109986"
@@ -183,7 +187,7 @@
     {
       "index": 7,
       "title": "Private Driver Back to Taipei",
-      "getThere": "Either to Via Hotel Taipei Station (台北市中正區重慶南路一段60號) or straight to the Da'an area near NARA (台北市大安區仁愛路四段345巷4弄19號), which is a 6-min walk from MRT Zhongxiao Dunhua.",
+      "getThere": "Tripool drops at the booked NARA address, No. 19, Alley 4, Lane 345, Section 4, Ren’ai Road, Da’an (台北市大安區仁愛路四段345巷4弄19號).",
       "tips": [
         "Dropping straight in Da'an saves a cross-city return: NARA is 6 min from Zhongxiao Dunhua and 10 min from Xinyi Anhe or Sun Yat-sen Memorial Hall MRT.",
         "If Jiufen traffic runs late, skip the hotel: NARA holds the 8:30 PM slot for only 10 minutes."
@@ -197,6 +201,10 @@
           "label": "FunNow — NARA Thai Massage branch page",
           "url": "https://www.myfunnow.com/en/branches/3027568833955"
         }
+      ],
+      "highlights": [
+        "The booking covers 10 hours or up to 300 km. Stay in Da’an for dinner and the massage.",
+        "If Jiufen traffic slows the return, eat near Zhongxiao Dunhua and prioritize the 8:20 PM NARA check-in target."
       ]
     },
     {

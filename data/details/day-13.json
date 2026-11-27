@@ -26,6 +26,10 @@
         {
           "label": "LCSD: Lion Rock area trail map",
           "url": "https://www.lcsd.gov.hk/en/healthy/hiking/common/hiking/doc/D1.pdf"
+        },
+        {
+          "label": "TrailWatch: one-way route to Lion Rock Park",
+          "url": "https://www.trailwatch.hk/plan-share/164169"
         }
       ]
     },
@@ -88,6 +92,21 @@
         {
           "label": "Campus Climbing updates",
           "url": "https://www.instagram.com/campusclimbing_hk/"
+        },
+        {
+          "label": "Panpa: Campus Climbing address and day-pass options",
+          "url": "https://panpa.hk/listing/campus-climbing/"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "title": "Snack and Walk to Paint Bomber",
+      "getThere": "Allow about 15–20 minutes to walk north to Mong Kok. Skip the snack if time is tight.",
+      "sources": [
+        {
+          "label": "Paint Bomber: building and room",
+          "url": "https://paintbomber.com/contact-us/"
         }
       ]
     },
@@ -156,6 +175,17 @@
         {
           "label": "Bandai Namco: Silvercord arcade listing",
           "url": "https://wanganmaxi-official.com/wanganmaxi6rr/en/locations/list?country=HKG&lang=en"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "title": "Walk Back to Sasa Inn",
+      "getThere": "Allow 5–10 minutes on foot from Silvercord to 87 Nathan Road.",
+      "sources": [
+        {
+          "label": "MTR: Tsim Sha Tsui street map",
+          "url": "https://www.mtr.com.hk/archive/en/services/maps/ets.pdf"
         }
       ]
     }
