@@ -64,6 +64,8 @@
     'day-07|Mini Suzuka Kart (If the Wait Is Short)': { open: '11:00', close: '20:30', lastEntry: '20:00', note: 'Weekends open 30 min earlier' },
     'day-08|Ten Drum Cultural Village': { open: '09:30', close: '17:50', days: 'Sat', note: 'Some halls pause 11:45–13:10' },
     'day-08|Wusheng Night Market — Food & Games': { open: '17:00', close: '24:00', closedDays: 'Sun,Mon,Tue,Thu' },
+    'day-08|Shennong Street & Old-Town Starlight Walk (Free Tour)': { open: '19:00', close: '21:00', days: 'Fri,Sat', note: 'Free tour, book online' },
+    'day-12|UNIQLO Lee Theatre Flagship — Causeway Bay': { open: '11:00', close: '22:00', note: 'Fri–Sat to 11 PM' },
     'day-13|Walled City Film Sets + Thai Lunch': { open: '09:00', close: '19:00', note: 'Afternoon timed tickets from 1:45 PM' },
     'day-14|Hong Kong Observation Wheel': { open: '11:00', close: '23:00', lastEntry: '22:30', days: 'Fri,Sat,Sun' },
     'day-15|Yat Tung Heen — Michelin-Star Dim Sum Brunch #2': { open: '10:00', close: '16:00', lastEntry: '15:30', days: 'Sat,Sun' },
@@ -75,7 +77,7 @@
     'day-07|Collect Luggage → Airline Inn Check-In': { min: 25, includesSelf: true },
     'day-13|Bus to Kowloon Walled City Park': { min: 35, includesSelf: true },
     'day-14|Bus 21: Ngong Ping → Tai O (1:20 PM)': { min: 5 },
-    'day-14|Bus 11: Tai O → Tung Chung (3:45 PM)': { min: 5 },
+    'day-14|Bus 11: Tai O → Tung Chung (3:30 PM)': { min: 5 },
     'day-14|Star Ferry → TST': { min: 10, includesSelf: true }
   };
 
@@ -1776,7 +1778,7 @@
       const tripDate = out.dates.find(dayFor);
       const day = tripDate ? dayFor(tripDate) : null;
       // Best matching booking: keywords from its titles plus a few known names, and the date.
-      const SYN = { 'b-28': ['lengshuikeng', '冷水坑'], 'b-09': ['shifen', '十分', 'jiufen', '九份', 'teapot', '茶壺山'], 'b-13': ['nara', 'funnow', '泰式'], 'b-20': ['zhongzheng sports', '中正運動中心', 'archery', '射箭', 'air rifle', '步槍'], 'b-04': ['taipei 101', '台北101', '臺北101'], 'b-02': ['thsr', '高鐵', 'high speed rail'], 'b-03': ['thsr', '高鐵', 'high speed rail'], 'b-29': ['boulder space', '圓石'], 'b-24': ['ten drum', '十鼓'], 'b-25': ['maolin', '茂林', 'qishan', '旗山'], 'b-36': ['paint bomber', 'paintbomber', 'shantung street'], 'b-19': ['yat tung heen', '逸東軒', 'eaton'], 'b-34': ['peak tram', 'sky terrace', 'h2k', '山頂纜車'], 'b-32': ['suzuka', '鈴鹿'], 'b-33': ['shrimp', '釣蝦'] };
+      const SYN = { 'b-28': ['lengshuikeng', '冷水坑'], 'b-09': ['shifen', '十分', 'jiufen', '九份', 'teapot', '茶壺山'], 'b-13': ['nara', 'funnow', '泰式'], 'b-20': ['zhongzheng sports', '中正運動中心', 'archery', '射箭', 'air rifle', '步槍'], 'b-04': ['taipei 101', '台北101', '臺北101'], 'b-02': ['thsr', '高鐵', 'high speed rail'], 'b-03': ['thsr', '高鐵', 'high speed rail'], 'b-29': ['boulder space', '圓石'], 'b-24': ['ten drum', '十鼓'], 'b-25': ['maolin', '茂林', 'qishan', '旗山'], 'b-36': ['paint bomber', 'paintbomber', 'shantung street'], 'b-19': ['yat tung heen', '逸東軒', 'eaton'], 'b-34': ['peak tram', 'sky terrace', 'h2k', '山頂纜車'], 'b-32': ['suzuka', '鈴鹿'], 'b-33': ['shrimp', '釣蝦'], 'b-37': ['starlight', '星光線', 'wutiaogang', '五條港', 'shennong', '神農街'] };
       const low = flat.toLowerCase();
       const STOP = new Set(['with', 'from', 'check', 'booking', 'hours', 'price', 'online', 'ticket', 'private', 'train', 'bullet', 'center', 'centre', 'walk-in', 'call', 'ahead', 'room']);
       let best = null;

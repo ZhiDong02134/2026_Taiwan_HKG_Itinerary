@@ -517,6 +517,16 @@ function getStorage(key, fallback) {
             notes: 'Ask: rod price per hour, can three share two rods, can they grill the catch. Aim for 4:00–6:00 PM; 6:00–8:00 PM fallback.'
           },
           {
+            id: "b-37",
+            title: "Tainan Starlight Walking Tour — Free, Book Online (五條港舊城漫遊星光線)",
+            titleTc: "五條港舊城漫遊星光線・免費導覽・線上預約",
+            eventDate: "Sat, Dec 05 (7:00 PM)",
+            openDate: "Open now · closes 2 h before (5:00 PM Dec 5)",
+            cost: "Free",
+            url: "https://www.twtainan.net/zh-tw/application/activity/22/",
+            notes: "Book online, up to 5 per booking, 20 per session. Meet 6:55 PM at Haian Road × Shennong Street. Cancelled if the city closes offices for weather. Guide language not stated."
+          },
+          {
             id: 'b-03',
             title: 'THSR Bullet Train: Zuoying → Taoyuan',
             titleTc: '台灣高鐵：左營站 → 桃園站',
@@ -1868,7 +1878,7 @@ function getStorage(key, fallback) {
                 title: 'Teapot Mountain / Jinguashi Mining Landscape',
                 titleTc: '無耳茶壺山・金瓜石礦山地景',
                 icon: 'mountain',
-                notes: 'Allow 1.5–2 hours out and back. The district’s published repair closure ran through Nov 15. Check signs or ask the driver about current access. If closed or wet, stay around Quanji Temple and the Gold Museum.',
+                notes: 'Allow 1.5–2 hours out and back. The district’s repair closure ran through Nov 15, and the trailhead viewing platform is closed after typhoon damage. Check signs or ask the driver about current access. If closed or wet, stay around Quanji Temple and the Gold Museum.',
                 navigateTo: '無耳茶壺山登山口',
                 addressTc: '新北市瑞芳區金瓜石祈堂路53號（勸濟堂旁登山口）',
                 guide: {
@@ -2886,13 +2896,13 @@ function getStorage(key, fallback) {
             city: 'Tainan Day Trip / 台南一日',
             dateString: 'Sat, Dec 05, 2026',
             timeZone: 'Asia/Taipei',
-            title: 'Ten Drum Cultural Village → Tainan Food → Wusheng Night Market',
-            titleTc: '十鼓文創園區・台南小吃・武聖夜市',
+            title: 'Ten Drum Cultural Village → Tainan Food → Wusheng Night Market → Old-Town Starlight Walk',
+            titleTc: '十鼓文創園區・台南小吃・武聖夜市・星光線夜遊',
             hotelRef: 'kaohsiung',
-            transitSummary: 'TRA to Bao\'an + taxi into central Tainan + TRA back',
+            transitSummary: 'TRA to Bao\'an + taxi into central Tainan + walk + taxi to Tainan Station + TRA back',
             weatherExpected: '~79°F • Warm southern climate',
             rainBackupAvailable: true,
-            easyPlan: 'Leave Ten Drum after the 3:00 PM drum show; straight to Wusheng.',
+            easyPlan: 'Leave Ten Drum after the 3:00 PM drum show; straight to Wusheng. Skip the walking tour if tired.',
             rainPlan: 'Rain: industrial zones, one show, any indoor activity, then leave early; not six hours.',
             leaveByTime: '8:15 AM from hotel',
             timeline: [
@@ -3030,11 +3040,11 @@ function getStorage(key, fallback) {
                 }
               },
               {
-                time: '5:15 PM onward · leave by 9:45 PM',
+                time: "5:15 PM – 6:40 PM",
                 title: 'Wusheng Night Market — Food & Games',
                 titleTc: '武聖夜市・小吃與遊戲',
                 icon: 'store',
-                notes: 'Spend about 75–90 min on games and food. Then linger, find a seat for a drink nearby or head to Tainan Station early. Keep the 9:45 PM taxi target for the paid 10:29 PM train.',
+                notes: "Games and food, 75–85 min. Leave at 6:40 PM: Shennong Street is about 1.2 km (15 min on foot, a few minutes by taxi). The 9:45 PM station taxi stays fixed for the paid 10:29 PM train.",
                 navigateTo: '武聖夜市 台南',
                 addressTc: '台南市中西區武聖路69巷與光賢街口',
                 guide: {
@@ -3059,6 +3069,39 @@ function getStorage(key, fallback) {
                 }
               },
               {
+                time: "7:00 PM – 9:00 PM",
+                title: "Shennong Street & Old-Town Starlight Walk (Free Tour)",
+                titleTc: "神農街・五條港舊城星光線導覽",
+                icon: "footprints",
+                notes: "Official free guided walk, Fridays and Saturdays 7:00–9:00 PM, through Tainan's old canal district; about 1.5 km. Book online. Guide language isn't stated.",
+                navigateTo: "神農街 海安路口 台南",
+                addressTc: "台南市中西區海安路與神農街口",
+                guide: {
+                  steps: [
+                    {
+                      label: "Book",
+                      detail: "Free, online only: twtainan.net 五條港舊城漫遊星光線. Closes 2 h before (5:00 PM); max 5 per booking."
+                    },
+                    {
+                      label: "Meet",
+                      detail: "6:55 PM at Haian Road × Shennong Street (海安路神農街口); the guide wears a yellow or orange vest."
+                    },
+                    {
+                      label: "Route",
+                      detail: "神農街 → 金華府 → 風神廟 → 接官亭石坊 → 西羅殿 → 海安路裝置藝術 → 正興街 → 西市場 → 看西街教會 → 水仙宮."
+                    },
+                    {
+                      label: "No seat?",
+                      detail: "Walk the same route yourself; the tour page has an English route brochure."
+                    },
+                    {
+                      label: "Leave by",
+                      detail: "9:00 PM at 水仙宮; taxi to Tainan Station by 9:45 PM, about 1.6 km."
+                    }
+                  ]
+                }
+              },
+              {
                 time: '9:45 PM – 11:05 PM',
                 title: 'Taxi to Tainan Station → TRA to Kaohsiung',
                 titleTc: '計程車往台南站 → 台鐵返回高雄',
@@ -3069,7 +3112,7 @@ function getStorage(key, fallback) {
                   steps: [
                     {
                       label: 'Taxi',
-                      detail: 'Uber or 55688 from Wusheng to Tainan Station (台南火車站).'
+                      detail: "Uber or 55688 from 水仙宮 (end of the walk) to Tainan Station (台南火車站), about 1.6 km."
                     },
                     {
                       label: 'Collect',
@@ -3077,7 +3120,7 @@ function getStorage(key, fallback) {
                     },
                     {
                       label: 'Late fallback',
-                      detail: 'If you miss train 145, ask TRA staff about the next available departure and ticket rules. Keep the Dec 6 7:15 AM charter in mind.'
+                      detail: 'Miss 145: local 3271 at 10:36 PM, NT$102, arrives 11:34 PM; Tze-Chiang 149 at 11:22 PM, NT$158, arrives 11:57 PM; last is 281 at 11:46 PM. Pickup 7:15 AM.'
                     }
                   ]
                 }
@@ -3137,7 +3180,7 @@ function getStorage(key, fallback) {
             foodRecommendation: 'Lunch inside Ten Drum → 友愛牛肉湯 / Tainan small eats → 武聖夜市 (阿誠牛肉湯・阿堯師雞蛋糕)',
             proteinHeadline: '50 g whey · food ~100 g',
             proteinPlan: '25 g whey at breakfast + in Kaohsiung; soy milk at Ten Drum; beef soup, extra beef; Wusheng grilled meat.',
-            insiderTip: 'Skipped: Anping Fort, Anping Tree House, Hayashi, Confucius Temple, Shennong Street, Chihkan Tower. Paid: Ten Drum ~US$14–16.'
+            insiderTip: 'Skipped: Anping Fort, Anping Tree House, Hayashi, Confucius Temple, Chihkan Tower. Free: Starlight walking tour (book online). Paid: Ten Drum ~US$14–16.'
           },
           {
             id: 'day-09',
@@ -4253,13 +4296,13 @@ function getStorage(key, fallback) {
             city: 'Hong Kong / 香港',
             dateString: 'Wed, Dec 09, 2026',
             timeZone: 'Asia/Hong_Kong',
-            title: 'Central → Peak & High West on Foot → Ho Hung Kee → Happy Valley IJC',
-            titleTc: '中環・步行上山頂與西高山・何洪記・跑馬地國際騎師錦標賽',
+            title: 'Central → Peak & High West on Foot → Joy Hing → UNIQLO → Happy Valley IJC',
+            titleTc: '中環・步行上山頂與西高山・再興燒臘・UNIQLO・跑馬地國際騎師錦標賽',
             hotelRef: 'hk',
-            transitSummary: 'Star Ferry → up the Peak on foot → taxi down → tram / walk → Happy Valley',
+            transitSummary: 'Star Ferry → up the Peak on foot → taxi down → tram east → UNIQLO → tram to Happy Valley',
             weatherExpected: '~66°F • Mild; cool evening breeze',
             rainBackupAvailable: true,
-            easyPlan: 'Shorten the Central loop or skip High West; keep Ho Hung Kee and the races.',
+            easyPlan: 'Shorten the Central loop or skip High West; keep Joy Hing and the races. Cut UNIQLO to 45 minutes if running late.',
             rainPlan: 'Racing delayed or cancelled: Wan Chai / Causeway Bay, Central WinterFest, Observation Wheel, Star Ferry or TST arcade.',
             leaveByTime: '8:30 AM from hotel',
             timeline: [
@@ -4400,23 +4443,52 @@ function getStorage(key, fallback) {
                     },
                     {
                       label: 'Leave by',
-                      detail: '2:10 PM, east toward Causeway Bay and Happy Valley.'
+                      detail: '2:10 PM: tram east to Causeway Bay.'
                     }
                   ]
                 }
               },
               {
-                time: '2:15 PM – 3:15 PM',
+                time: '2:15 PM – 3:40 PM',
+                title: 'UNIQLO Lee Theatre Flagship — Causeway Bay',
+                titleTc: 'UNIQLO 利舞臺旗艦店・銅鑼灣',
+                icon: 'shopping-bag',
+                notes: 'UNIQLO flagship, G/F + B1 + B2, 99 Percival Street. Wed 11:00 AM – 10:00 PM (Fri–Sat to 11:00 PM). Tel 2577 5811.',
+                navigateTo: 'UNIQLO 利舞臺旗艦店 銅鑼灣波斯富街99號',
+                addressTc: '香港銅鑼灣波斯富街99號利舞臺地鋪、地庫一及二層',
+                guide: {
+                  steps: [
+                    {
+                      label: 'Get there',
+                      detail: 'Walk east on Hennessy Road, 1.1 km or about 14 min, or ride an eastbound tram to Percival Street, HK$3.30. Entrance: 99 Percival Street, by Causeway Bay MTR Exit A.'
+                    },
+                    {
+                      label: 'Shop',
+                      detail: 'Browse G/F, B1 and B2; about 60 minutes including fitting rooms.'
+                    },
+                    {
+                      label: 'Backup',
+                      detail: 'Want more time later: Mira Place (132 Nathan Road; to 11:00 PM Fri–Sat) and Harbour City (Gateway Arcade L3) are a 5–7 min walk from Sasa Inn.'
+                    },
+                    {
+                      label: 'Leave by',
+                      detail: '3:40 PM: tram to Happy Valley.'
+                    }
+                  ]
+                }
+              },
+              {
+                time: '3:40 PM – 4:05 PM',
                 title: 'Causeway Bay → Happy Valley on Foot and by Tram',
                 titleTc: '銅鑼灣 → 跑馬地（步行・電車）',
                 icon: 'tram-front',
-                notes: 'No shopping; coffee if needed. Tram HK$3.30 flat fare, paid as you get off.',
+                notes: 'From UNIQLO to the Happy Valley terminus. Tram HK$3.30 flat fare, paid as you get off.',
                 noMap: true,
                 guide: {
                   steps: [
                     {
                       label: 'Tram',
-                      detail: 'Eastbound on Hennessy Road, \'Happy Valley\' route 2 or 5; upper-deck front.'
+                      detail: 'Any tram with \'Happy Valley\' on the front sign; the line runs down Percival Street, beside the store. Upper-deck front.'
                     },
                     {
                       label: 'Pay',
@@ -4434,11 +4506,11 @@ function getStorage(key, fallback) {
                 }
               },
               {
-                time: '3:15 PM – 5:30 PM',
+                time: '4:05 PM – 5:30 PM',
                 title: 'Flexible Until Your Racing Window',
                 titleTc: '彈性時間（等賽馬）',
                 icon: 'clock',
-                notes: 'HKJC confirms the Dec 9 IJC at Happy Valley. Check the Dec 9 racecard for the first post and exact IJC race times before leaving Wan Chai.',
+                notes: 'HKJC confirms the Dec 9 IJC at Happy Valley. Check the Dec 9 racecard for the first post and exact IJC race times.',
                 noMap: true,
                 guide: {
                   steps: [
@@ -4447,8 +4519,8 @@ function getStorage(key, fallback) {
                       detail: 'HKJC race card: choose 3–4 races including some IJC designated races.'
                     },
                     {
-                      label: 'Wan Chai',
-                      detail: 'Tai Yuen Street and Cross Street markets, or a café.'
+                      label: 'Rest',
+                      detail: 'Coffee or a sit-down snack near the tram terminus.'
                     },
                     {
                       label: 'Snack',
@@ -4569,7 +4641,7 @@ function getStorage(key, fallback) {
             foodRecommendation: 'Breakfast before 8:30 AM → Joy Hing roast meats (再興燒臘), Wan Chai → late food after the races',
             proteinHeadline: '25 g whey · food ~125 g',
             proteinPlan: '25 g whey at breakfast; Joy Hing char siu, roast pork or goose; meaty dinner after the races.',
-            insiderTip: 'Happy Valley public enclosure free for overseas visitors with travel documents; lunch Joy Hing, backup Ho Hung Kee.'
+            insiderTip: 'Happy Valley public enclosure free for overseas visitors with travel documents; lunch Joy Hing, backup Ho Hung Kee; UNIQLO flagship in Causeway Bay.'
           },
           {
             id: "day-13",
@@ -4886,7 +4958,7 @@ function getStorage(key, fallback) {
                 time: "9:20 PM – 9:50 PM",
                 title: "Kai Kai Dessert — Jordan",
                 titleTc: "佐敦佳佳甜品",
-                icon: "ice-cream-cone",
+                icon: "moon",
                 notes: "Walk down to 113–115 Parkes Street. Allow for a queue, then continue south to Silvercord if there is time.",
                 navigateTo: "佳佳甜品 佐敦白加士街113-115號",
                 guide: {
@@ -4912,7 +4984,7 @@ function getStorage(key, fallback) {
                 title: "Silvercord Arcade — Optional",
                 titleTc: "新港中心遊戲機中心（可選）",
                 icon: "gamepad-2",
-                notes: "Basement B03, 30 Canton Road. Go if the arcade and basement access are open. Check on the day; late access is unconfirmed.",
+                notes: "Basement B03, 30 Canton Road, tel 2730 3632. Silvercord lists 10:00 AM – 10:00 PM; arcade hours aren't published, so call before going.",
                 navigateTo: "新港中心 B03 新港機城",
                 guide: {
                   intro: "An optional stop for a few arcade games before heading back to the hotel.",
@@ -4933,7 +5005,7 @@ function getStorage(key, fallback) {
                 }
               },
               {
-                time: "11:10 PM",
+                time: "11:10 PM – 11:30 PM",
                 title: "Walk Back to Sasa Inn",
                 titleTc: "步行返回新月賓館",
                 icon: "building-2",
@@ -5631,11 +5703,11 @@ function getStorage(key, fallback) {
                 }
               },
               {
-                time: '4:00 PM – 4:50 PM',
+                time: '4:00 PM – 5:35 PM',
                 title: 'Flexible TST Harbour / Snack (Buffer)',
                 titleTc: '尖沙咀海濱（緩衝）',
                 icon: 'clock',
-                notes: 'Harbour walk and snack, or rest at Sasa Inn. Allow time to cross to Central for the night bus.',
+                notes: 'Harbour walk and snack, or rest at Sasa Inn. Leave TST by 5:35 PM for the night bus.',
                 noMap: true,
                 guide: {
                   steps: [
@@ -5653,7 +5725,7 @@ function getStorage(key, fallback) {
                     },
                     {
                       label: 'Be back',
-                      detail: 'Aim to reach the Central bus terminus by 6:15 PM.'
+                      detail: 'Leave TST by 5:35 PM; reach the Central bus terminus by 6:15 PM.'
                     }
                   ]
                 }
@@ -5692,17 +5764,17 @@ function getStorage(key, fallback) {
                 title: 'Dinner Near Sasa Inn — Flexible',
                 titleTc: '尖沙咀晚餐・按情況安排',
                 icon: 'utensils',
-                notes: 'After the downhill tram, allow time to cross the harbour. Eat near the hotel in Tsim Sha Tsui. If you are hungry earlier, grab a quick bite at the Peak or in Central before crossing.',
+                notes: 'Back from the Peak around 10:00 PM. Mak Man Kee (51 Parkes Street, Jordan; to 12:30 AM) or Shing Kee (11 Parkes Street; closes about 11:00 PM).',
                 noMap: true,
                 guide: {
                   steps: [
                     {
                       label: 'Cross the harbour',
-                      detail: 'From Central take the MTR Tsuen Wan Line to Tsim Sha Tsui. The Star Ferry also works if you are already at the piers and service is still running.'
+                      detail: 'MTR Tsuen Wan Line from Central to Jordan, Exit C2 for Parkes Street. The Star Ferry also works if you are already at the piers.'
                     },
                     {
-                      label: 'Pick one extra',
-                      detail: 'If you get back before 11:00 PM, either see the nearby harbourfront lights or go for dessert. If late, eat close to Sasa Inn and pack for tomorrow.'
+                      label: 'Order',
+                      detail: 'Mak Man Kee: wonton noodles plus beef brisket (牛腩). Shing Kee: congee or beef brisket noodles. Kai Kai Dessert (113–115 Parkes Street) is open to 1:00 AM.'
                     }
                   ]
                 }
@@ -5778,7 +5850,7 @@ function getStorage(key, fallback) {
                 }
               },
               {
-                time: '~11:45 PM',
+                time: '~11:45 PM – 11:55 PM',
                 title: 'Back to Sasa Inn',
                 titleTc: '返回新月賓館',
                 icon: 'building-2',

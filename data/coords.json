@@ -436,12 +436,18 @@
         "source": "nominatim: 武聖夜市, 武聖路197巷49弄, 光賢里, 中西區"
       },
       "6": {
+        "lat": 22.9978,
+        "lng": 120.196,
+        "source": "OpenStreetMap Nominatim (street level): 神農街; tour starts at 海安路神農街口",
+        "title": "Shennong Street & Old-Town Starlight Walk (Free Tour)"
+      },
+      "7": {
         "title": "Taxi to Tainan Station → TRA to Kaohsiung",
         "lat": 22.99828,
         "lng": 120.21354,
         "source": "nominatim: 臺南車站, 前鋒路, 成大里, 東區"
       },
-      "8": {
+      "9": {
         "lat": 22.63753,
         "lng": 120.30127,
         "source": "nominatim: 頭等艙高雄駅前館, 33, 建國三路, 港西里",
@@ -653,7 +659,13 @@
         "source": "approx. (manual): 265 Hennessy Road, Wan Chai",
         "title": "Joy Hing Roast Meats — Siu Mei Lunch"
       },
-      "7": {
+      "5": {
+        "lat": 22.27809,
+        "lng": 114.18333,
+        "source": "UNIQLO Hong Kong official store list (uniqlo.com.hk), 利舞臺旗艦店",
+        "title": "UNIQLO Lee Theatre Flagship — Causeway Bay"
+      },
+      "8": {
         "title": "Happy Valley — International Jockeys' Championship",
         "lat": 22.2726,
         "lng": 114.18064,

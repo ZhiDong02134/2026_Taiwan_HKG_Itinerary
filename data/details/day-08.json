@@ -138,7 +138,38 @@
       ]
     },
     {
-      "index": 6,
+      "hours": "Fridays and Saturdays 19:00–21:00 on the booking page; Saturday also appears in the May 2025 brochure. Dec 5 is a Saturday.",
+      "cost": "Free (免費導覽服務).",
+      "getThere": "Start at the corner of Haian Road and Shennong Street (海安路神農街口), about 1.2 km or 15 min on foot from Wusheng Night Market. The route ends at Shuixian Temple (水仙宮), about 1.6 km from Tainan Station; taxi about 10–15 min.",
+      "highlights": [
+        "Route: 神農街 → 金華府 → 風神廟 → 接官亭石坊 → 西羅殿 → 海安路裝置藝術 → 正興街 → 西市場 → 看西街教會 → 水仙宮.",
+        "Shennong Street (神農街), once 北勢街 on the Wutiaogang canal system, is about 300 m long and 4 m wide."
+      ],
+      "tips": [
+        "Book on twtainan.net (立即預約). Booking opens 2 weeks ahead and closes 2 h before the start, so by 5:00 PM on Dec 5. Up to 5 people per booking; 20 per session.",
+        "Arrive 5 min early (6:55 PM). The guide wears a yellow or orange vest with an ID badge.",
+        "The tour page links English, Japanese and Korean route brochures; use them to walk the route yourself if there is no seat."
+      ],
+      "watch": "Cancelled if the Tainan City Government closes offices or schools for a typhoon or bad weather. The guide language for the free sessions is not stated (private paid guides list Mandarin, English and Japanese).",
+      "sources": [
+        {
+          "label": "Tainan Tourism: 五條港舊城漫遊星光線 (route, days, free guiding)",
+          "url": "https://www.twtainan.net/zh-tw/application/activity/22/"
+        },
+        {
+          "label": "Tainan Tourism: booking terms (window, group limits, check-in, weather)",
+          "url": "https://www.twtainan.net/zh-tw/application/terms/22/"
+        },
+        {
+          "label": "Tainan Tourism: night-time Tainan (Shennong Street, about 300 m × 4 m)",
+          "url": "https://www.twtainan.net/zh-tw/statics/night/"
+        }
+      ],
+      "title": "Shennong Street & Old-Town Starlight Walk (Free Tour)",
+      "index": 6
+    },
+    {
+      "index": 7,
       "title": "Taxi to Tainan Station → TRA to Kaohsiung",
       "hours": "Reserved Tze-Chiang 3000 Express 145 leaves Tainan at 22:29 and arrives in Kaohsiung at 23:05.",
       "cost": "NT$474 paid for three adults.",
